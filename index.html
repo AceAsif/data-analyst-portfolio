@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Asif Iqbal | Data Analyst Résumé and Portfolio</title>
+<meta name="description" content="Md Asif Iqbal, data analyst in Hobart, Tasmania. SQL, R, Python and Power BI projects with data quality and reporting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#summary">Md Asif Iqbal <span class="brand-sub">Data Analyst Résumé and Portfolio</span></a>
+    <nav class="scroll" aria-label="Sections">
+      <a href="#summary">Summary</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- COVER: like the cover page of an annual report -->
+  <section class="cover band" id="summary">
+    <div class="cover-grid">
+      <div class="cover-text">
+        <p class="kicker">Portfolio and résumé · Hobart, Tasmania</p>
+        <h1>I turn messy operational data into reports people can trust.</h1>
+        <p class="lead">Data analyst with 4+ years across IT and data roles, most recently at Hydro Tasmania, a government-owned energy business. I work in SQL, R, Python, Excel and Power BI, with a strong focus on data quality, reconciliation and clear reporting.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn" id="resumeLink" href="assets/resume.pdf">Download résumé (PDF)</a>
+        </div>
+      </div>
+      <aside class="id-card" aria-label="Profile">
+        <div class="photo"><img id="photo" src="assets/images/profile.jpg" alt="Photo of Md Asif Iqbal"><span class="initials" aria-hidden="true">AI</span></div>
+        <dl>
+          <div><dt>Current role</dt><dd>IT Data Officer, Hydro Tasmania</dd></div>
+          <div><dt>Focus</dt><dd>Reporting, dashboards, data quality</dd></div>
+          <div><dt>Core tools</dt><dd>SQL · R · Python · Power BI · Excel</dd></div>
+          <div><dt>Based in</dt><dd>Hobart, Tasmania · Permanent Resident</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- KEY INDICATORS -->
+  <section class="band indicators" aria-labelledby="kpi-h">
+    <h2 id="kpi-h" class="sr">Key indicators</h2>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <!-- CAREER CHART -->
+  <section class="band" aria-labelledby="career-h">
+    <h2 id="career-h">Seven years of data work, from weather research to the energy market</h2>
+    <p class="note">Each bar is one role. Hydro Tasmania roles include four graduate rotations before my current position.</p>
+    <div class="gantt" id="gantt" role="img" aria-label="Career timeline from 2019 to today"></div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="band alt" id="projects" aria-labelledby="proj-h">
+    <h2 id="proj-h">Projects, each one proving a skill employers ask for</h2>
+    <p class="note">Filter by tool. Open a project to read the problem, data, method and findings.</p>
+    <div class="chips" id="chips" role="group" aria-label="Filter projects by tool"></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="band" id="experience" aria-labelledby="exp-h">
+    <h2 id="exp-h">Experience across research, hospitality, software and energy</h2>
+    <ol class="jobs" id="jobs"></ol>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="band alt" id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills, with the evidence behind each one</h2>
+    <table class="stack">
+      <thead><tr><th>Skill</th><th>Where I have used it</th></tr></thead>
+      <tbody id="skillRows"></tbody>
+    </table>
+    <h3>Education and certification</h3>
+    <ul class="edu" id="edu"></ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="band contact" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Let's talk about your data and reporting needs</h2>
+    <ul class="contact-list">
+      <li><span>Email</span><a id="email" href="#"></a></li>
+      <li><span>LinkedIn</span><a id="linkedin" href="#">linkedin.com/in/md-asif-iqbal</a></li>
+      <li><span>GitHub</span><a id="github" href="#">github.com/AceAsif</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Built by hand with HTML, CSS and JavaScript · Hosted on GitHub Pages · Projects use public or personal data only.</p>
+</footer>
+
+<script src="data/projects.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
