@@ -89,7 +89,7 @@ b,strong{font-weight:600}
 .top-in{max-width:1180px;margin:auto;padding:12px max(5vw,16px);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .brand{font-weight:800;color:var(--ink);text-decoration:none;font-size:17px}
 .brand-sub{font-weight:400;color:var(--muted);font-size:15px;margin-left:8px}
-@media(max-width:600px){.brand-sub{display:block;margin-left:0}}
+@media(max-width:600px){.brand-sub{display:block;margin-left:0}nav.scroll{flex-wrap:wrap;overflow-x:visible}nav a{padding:12px 8px}}
 nav{display:flex;gap:4px}
 nav a{flex:none;color:var(--ink);text-decoration:none;padding:12px;border-radius:6px}
 nav a:hover{background:var(--surface);color:var(--ink)}
@@ -117,6 +117,7 @@ nav a:hover{background:var(--surface);color:var(--ink)}
 .replay{min-height:44px;padding:0 12px;border:0;background:transparent;color:var(--link);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline}
 .replay[hidden]{display:none}
 @media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-canvas{height:320px}}
+@media(max-width:600px){.hero-canvas{height:240px}}
 
 /* Key indicators */
 .indicators{padding-top:0;padding-bottom:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
