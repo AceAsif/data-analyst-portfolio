@@ -29,18 +29,26 @@
   const start = 2019.5, end = Math.ceil(now + 0.1);
   const pct = v => ((v - start) / (end - start)) * 100;
   const fmt = ym => new Date(ym + "-01").toLocaleDateString("en-AU", { month: "short", year: "numeric" });
-  const rows = [...J].reverse().map(j => {
+  const rows = [...J].reverse().map((j, i) => {
     const a = toNum(j.from), b = j.to ? toNum(j.to) + 1 / 12 : now;
     const cls = !j.to ? "now" : j.org === "Hydro Tasmania" ? "hydro" : "";
     const when = `${fmt(j.from)} – ${j.to ? fmt(j.to) : "now"}`;
     return `<div class="g-row"><div class="g-label">${esc(j.role)}<small>${esc(j.org)}</small></div>
-      <div class="g-track"><div class="g-bar ${cls}" style="left:${pct(a)}%;width:${pct(b) - pct(a)}%" title="${esc(when)}"></div></div></div>`;
+      <div class="g-track"><div class="g-bar ${cls}" style="--i:${i};left:${pct(a)}%;width:${pct(b) - pct(a)}%" title="${esc(when)}"></div></div></div>`;
   }).join("");
   let ticks = "";
   for (let y = Math.ceil(start); y <= end; y++) ticks += `<span style="left:${pct(y)}%">${y}</span>`;
   $("gantt").innerHTML = rows +
     `<div class="g-row"><div></div><div class="g-axis">${ticks}</div></div>` +
-    `<div class="g-legend"><span><i style="background:var(--teal-2)"></i>Other employers</span><span><i class="g-bar hydro" style="position:static"></i>Hydro Tasmania</span><span><i style="background:var(--accent)"></i>Current role</span></div>`;
+    `<div class="g-legend"><span><i></i>Other employers</span><span><i class="hydro"></i>Hydro Tasmania</span><span><i class="now"></i>Current role</span></div>`;
+
+  // Bars grow once the chart scrolls into view (skipped for reduced motion)
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduced && "IntersectionObserver" in window) {
+    const g = $("gantt"); g.classList.add("anim");
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { g.classList.add("go"); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(g);
+  }
 
   // ---- Project filter chips + cards ----
   const FILTERS = ["All", "R", "Python", "SQL", "Power BI", "Statistics", "GitHub Actions", "Flutter"];
@@ -106,4 +114,56 @@
   // ---- Contact ----
   $("email").textContent = S.email; $("email").href = "mailto:" + S.email;
   $("linkedin").href = S.linkedin; $("github").href = S.github;
+
+  // ---- Hero: messy dots gather into a bar chart ----
+  const cv = $("heroCanvas"), ctx = cv.getContext("2d"), phaseEl = $("phase"), replay = $("replay");
+  const LABELS = ["Messy data, scattered", "Cleaning and validating…", "From scattered data to a clean report"];
+  const VALS = [18, 26, 24, 40, 52, 63, 78, 92], YEARS = ["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"];
+  let W = 0, H = 0, base = 0, pts = [], col = [], elapsed = 0, last = 0, raf = 0, onScreen = true, phase = -1;
+  let mouse = { x: -999, y: -999 };
+  const readColors = () => { const s = getComputedStyle(document.documentElement); col = ["--blue", "--blue-2", "--amber", "--muted", "--body"].map(v => s.getPropertyValue(v).trim()); };
+  const setup = () => {
+    const d = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; if (!W || !H) return;
+    cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    const n = W < 500 ? 900 : 1600, bw = W / VALS.length, gap = bw * 0.22, total = VALS.reduce((a, b) => a + b, 0);
+    base = H - 30; pts = [];
+    VALS.forEach((v, i) => {
+      const k = Math.round(n * v / total), h = (H - 70) * v / 100, x0 = i * bw + gap / 2, w = bw - gap;
+      for (let j = 0; j < k; j++) pts.push({ tx: x0 + Math.random() * w, ty: base - Math.random() * h, x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 1.2, vy: (Math.random() - 0.5) * 1.2, c: i === VALS.length - 1 ? 2 : Math.random() < 0.5 ? 0 : 1 });
+    });
+    elapsed = 0;
+  };
+  const draw = () => {
+    const m = reduced ? 1 : Math.min(1, Math.max(0, (elapsed - 2.2) / 2.2)), e = m < 0.5 ? 4 * m * m * m : 1 - Math.pow(-2 * m + 2, 3) / 2;
+    const ph = m <= 0 ? 0 : m < 1 ? 1 : 2;
+    if (ph !== phase) { phase = ph; phaseEl.textContent = LABELS[ph]; }
+    ctx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      if (!reduced) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+      let x = p.x + (p.tx - p.x) * e, y = p.y + (p.ty - p.y) * e;
+      const dx = x - mouse.x, dy = y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 6400) { const f = (6400 - d2) / 6400 * 26, dd = Math.sqrt(d2) || 1; x += dx / dd * f; y += dy / dd * f; }
+      ctx.fillStyle = col[p.c]; ctx.globalAlpha = 0.55 + 0.45 * e; ctx.fillRect(x, y, 2, 2);
+    }
+    ctx.globalAlpha = 1;
+    if (e > 0.95) {
+      ctx.strokeStyle = col[3]; ctx.beginPath(); ctx.moveTo(0, base + 6); ctx.lineTo(W, base + 6); ctx.stroke();
+      ctx.fillStyle = col[4]; ctx.font = "13px 'Public Sans', sans-serif"; ctx.textAlign = "center";
+      const bw = W / YEARS.length; YEARS.forEach((y, i) => ctx.fillText(y, i * bw + bw / 2, H - 8));
+    }
+  };
+  const tick = now => { elapsed += Math.min(now - last, 50) / 1000; last = now; draw(); raf = onScreen ? requestAnimationFrame(tick) : 0; };
+  const run = () => { if (!raf && !reduced && onScreen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  readColors();
+  new ResizeObserver(() => { setup(); reduced ? draw() : run(); }).observe(cv);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); if (reduced) draw(); });
+  if (!reduced) {
+    // Pause the loop while the hero is off-screen
+    new IntersectionObserver(es => { onScreen = es[0].isIntersecting; run(); }).observe(cv);
+    cv.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+    cv.addEventListener("pointerleave", () => { mouse = { x: -999, y: -999 }; });
+    replay.hidden = false;
+    replay.addEventListener("click", () => { setup(); run(); });
+  }
 }

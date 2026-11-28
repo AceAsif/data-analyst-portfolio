@@ -7,7 +7,7 @@
 <meta name="description" content="Md Asif Iqbal, data analyst in Hobart, Tasmania. SQL, R, Python and Power BI projects with data quality and reporting.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -26,26 +26,25 @@
 </header>
 
 <main>
-  <!-- COVER: like the cover page of an annual report -->
-  <section class="cover band" id="summary">
-    <div class="cover-grid">
-      <div class="cover-text">
+  <!-- HERO: scattered dots gather into a bar chart -->
+  <section class="hero band" id="summary">
+    <div class="hero-grid">
+      <div class="hero-text">
         <h1>I turn messy operational data into reports people can trust.</h1>
         <p class="lead">Data analyst with 4+ years across IT and data roles, most recently at Hydro Tasmania, a government-owned energy business. I work in SQL, R, Python, Excel and Power BI, with a strong focus on data quality, reconciliation and clear reporting.</p>
         <div class="actions">
           <a class="btn primary" href="#projects">View projects</a>
           <a class="btn" id="resumeLink" href="assets/resume.pdf">Download résumé (PDF)</a>
         </div>
+        <div class="who">
+          <div class="photo"><img id="photo" src="assets/images/profile.jpg" alt="Photo of Md Asif Iqbal"><span class="initials" aria-hidden="true">AI</span></div>
+          <p><strong>IT Data Officer, Hydro Tasmania</strong><br><span>Hobart, Tasmania, Permanent Resident</span></p>
+        </div>
       </div>
-      <aside class="id-card" aria-label="Profile">
-        <div class="photo"><img id="photo" src="assets/images/profile.jpg" alt="Photo of Md Asif Iqbal"><span class="initials" aria-hidden="true">AI</span></div>
-        <dl>
-          <div><dt>Current role</dt><dd>IT Data Officer, Hydro Tasmania</dd></div>
-          <div><dt>Focus</dt><dd>Reporting, dashboards, data quality</dd></div>
-          <div><dt>Core tools</dt><dd>SQL, R, Python, Power BI and Excel</dd></div>
-          <div><dt>Based in</dt><dd>Hobart, Tasmania<br>Permanent Resident</dd></div>
-        </dl>
-      </aside>
+      <figure class="hero-fig">
+        <div class="hero-canvas"><canvas id="heroCanvas" role="img" aria-label="Illustrative animation: scattered dots gather into a bar chart"></canvas></div>
+        <figcaption><span id="phase">From scattered data to a clean report</span> <button class="replay" id="replay" type="button" hidden>Replay</button></figcaption>
+      </figure>
     </div>
   </section>
 
