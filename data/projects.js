@@ -161,5 +161,5 @@ window.SKILLS = [
   ["Data quality", "Leave data reconciliation, CMDB data quality dashboards, Bureau of Meteorology data checks"],
   ["Automation", "Matillion, Azure Data Factory, Logic Apps, GitHub Actions scheduled jobs"],
   ["Stakeholders", "Business cases and requirements, Scrum Master, central contact for SAP contractors and vendors"],
-  ["Also", "ServiceNow, SAP, Azure, AWS (Cloud Practitioner), Flutter, React, Firebase"]
+  ["Also used", "ServiceNow, SAP, Azure, AWS (Cloud Practitioner), Flutter, React, Firebase"]
 ];

@@ -17,7 +17,7 @@
   // ---- Career Gantt chart ----
   const toNum = ym => { const [y, m] = ym.split("-").map(Number); return y + (m - 1) / 12; };
   const nowD = new Date(), now = nowD.getFullYear() + nowD.getMonth() / 12;
-  const start = 2019.5, end = Math.ceil(now + 0.1);
+  const start = 2019, end = Math.ceil(now + 0.1);
   const pct = v => ((v - start) / (end - start)) * 100;
   const rows = [...J].reverse().map((j, i) => {
     const a = toNum(j.from), b = j.to ? toNum(j.to) + 1 / 12 : now;
@@ -113,7 +113,29 @@
   const run = () => { if (!raf && !reduced && onScreen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
   readColors();
   new ResizeObserver(() => { setup(); reduced ? draw() : run(); }).observe(cv);
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); if (reduced) draw(); });
+
+  // ---- Theme toggle: dark by default, light remembered in localStorage ----
+  const root = document.documentElement, themeBtn = $("themeBtn");
+  const label = () => themeBtn.setAttribute("aria-label", root.dataset.theme === "light" ? "Switch to dark theme" : "Switch to light theme");
+  themeBtn.hidden = false; label();
+  themeBtn.addEventListener("click", () => {
+    const light = root.dataset.theme !== "light";
+    if (light) root.dataset.theme = "light"; else delete root.dataset.theme;
+    try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
+    label(); readColors(); draw();
+  });
+
+  // ---- Phone menu: one button opens the section links ----
+  const top = document.querySelector(".top"), menuBtn = $("menuBtn");
+  const setMenu = open => {
+    top.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  menuBtn.hidden = false;
+  menuBtn.addEventListener("click", () => setMenu(!top.classList.contains("open")));
+  $("siteNav").addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && top.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
   if (!reduced) {
     // Pause the loop while the hero is off-screen
     new IntersectionObserver(es => { onScreen = es[0].isIntersecting; run(); }).observe(cv);

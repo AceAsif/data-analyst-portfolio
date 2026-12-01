@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Md Asif Iqbal">
+<script>/* Dark by default; apply a saved light choice before first paint */document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <title>Md Asif Iqbal | Data Analyst Résumé and Portfolio</title>
 <meta name="description" content="Md Asif Iqbal, data analyst in Hobart, Tasmania. SQL, R, Python and Power BI projects with data quality and reporting.">
 <link rel="canonical" href="https://aceasif.github.io/data-analyst-portfolio/">
@@ -31,7 +33,11 @@
 <header class="top">
   <div class="top-in">
     <a class="brand" href="#summary">Md Asif Iqbal <span class="brand-sub">Data Analyst Résumé and Portfolio</span></a>
-    <nav class="scroll" aria-label="Sections">
+    <div class="top-tools">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to light theme" hidden><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+    <nav class="scroll" id="siteNav" aria-label="Sections">
       <a href="#summary">Summary</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
@@ -269,7 +275,7 @@
     <h2 id="skills-h">Skills, with the evidence behind each one</h2>
     <table class="stack">
       <thead><tr><th>Skill</th><th>Where I have used it</th></tr></thead>
-      <tbody id="skillRows"><!-- static:skills --><tr><td data-l="Skill">SQL</td><td data-l="Evidence">Snowflake and SAP HANA pipelines (Hydro Tasmania), MySQL (trading software), SQLite snapshots (dividend screener)</td></tr><tr><td data-l="Skill">R</td><td data-l="Evidence">Flight price analysis, hydro generation and spot price analysis, hotel data at Federal Group</td></tr><tr><td data-l="Skill">Python</td><td data-l="Evidence">Snowflake extracts, weather data at Monash, flight tracker, Bank Insights, budget assistant</td></tr><tr><td data-l="Skill">Power BI</td><td data-l="Evidence">Capex/Opex reports, SAP and Changepoint reconciliation, Databricks hotel dashboards</td></tr><tr><td data-l="Skill">Excel</td><td data-l="Evidence">Contractor and vendor registers, timesheet analysis, Power Query merging of 500+ files</td></tr><tr><td data-l="Skill">Data quality</td><td data-l="Evidence">Leave data reconciliation, CMDB data quality dashboards, Bureau of Meteorology data checks</td></tr><tr><td data-l="Skill">Automation</td><td data-l="Evidence">Matillion, Azure Data Factory, Logic Apps, GitHub Actions scheduled jobs</td></tr><tr><td data-l="Skill">Stakeholders</td><td data-l="Evidence">Business cases and requirements, Scrum Master, central contact for SAP contractors and vendors</td></tr><tr><td data-l="Skill">Also</td><td data-l="Evidence">ServiceNow, SAP, Azure, AWS (Cloud Practitioner), Flutter, React, Firebase</td></tr><!-- /static:skills --></tbody>
+      <tbody id="skillRows"><!-- static:skills --><tr><td data-l="Skill">SQL</td><td data-l="Evidence">Snowflake and SAP HANA pipelines (Hydro Tasmania), MySQL (trading software), SQLite snapshots (dividend screener)</td></tr><tr><td data-l="Skill">R</td><td data-l="Evidence">Flight price analysis, hydro generation and spot price analysis, hotel data at Federal Group</td></tr><tr><td data-l="Skill">Python</td><td data-l="Evidence">Snowflake extracts, weather data at Monash, flight tracker, Bank Insights, budget assistant</td></tr><tr><td data-l="Skill">Power BI</td><td data-l="Evidence">Capex/Opex reports, SAP and Changepoint reconciliation, Databricks hotel dashboards</td></tr><tr><td data-l="Skill">Excel</td><td data-l="Evidence">Contractor and vendor registers, timesheet analysis, Power Query merging of 500+ files</td></tr><tr><td data-l="Skill">Data quality</td><td data-l="Evidence">Leave data reconciliation, CMDB data quality dashboards, Bureau of Meteorology data checks</td></tr><tr><td data-l="Skill">Automation</td><td data-l="Evidence">Matillion, Azure Data Factory, Logic Apps, GitHub Actions scheduled jobs</td></tr><tr><td data-l="Skill">Stakeholders</td><td data-l="Evidence">Business cases and requirements, Scrum Master, central contact for SAP contractors and vendors</td></tr><tr><td data-l="Skill">Also used</td><td data-l="Evidence">ServiceNow, SAP, Azure, AWS (Cloud Practitioner), Flutter, React, Firebase</td></tr><!-- /static:skills --></tbody>
     </table>
     <h3>Education and certification</h3>
     <ul class="edu" id="edu"><!-- static:edu --><li><strong>Bachelor of ICT (Software Development), ACS accredited</strong>, University of Tasmania (2020 to 2022)</li><li><strong>Electrical and Computer Systems Engineering (1.5 years completed, then transferred to UTAS)</strong>, Monash University (2018 to 2019)</li><li><strong>Professional Year in Information Technology</strong>, Indus Institute, Hobart (2022 to 2023)</li><li><strong>AWS Certified Cloud Practitioner</strong>, Amazon Web Services (2025)</li><!-- /static:edu --></ul>
@@ -278,6 +284,7 @@
   <!-- CONTACT -->
   <section class="band contact" id="contact" aria-labelledby="contact-h">
     <h2 id="contact-h">Let’s talk about your data and reporting needs</h2>
+    <p class="note">Open to data analyst conversations.</p>
     <ul class="contact-list">
       <li><span>Email</span><a id="email" href="mailto:asif3678@gmail.com">asif3678@gmail.com</a></li>
       <li><span>LinkedIn</span><a id="linkedin" href="https://www.linkedin.com/in/md-asif-iqbal-b00477172/">linkedin.com/in/md-asif-iqbal</a></li>
