@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Md Asif Iqbal | Data Analyst Résumé and Portfolio</title>
 <meta name="description" content="Md Asif Iqbal, data analyst in Hobart, Tasmania. SQL, R, Python and Power BI projects with data quality and reporting.">
+<link rel="canonical" href="https://aceasif.github.io/data-analyst-portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Md Asif Iqbal">
+<meta property="og:title" content="Md Asif Iqbal | Data Analyst Résumé and Portfolio">
+<meta property="og:description" content="Data analyst in Hobart, Tasmania. SQL, R, Python and Power BI projects with data quality and reporting.">
+<meta property="og:url" content="https://aceasif.github.io/data-analyst-portfolio/">
+<meta property="og:image" content="https://aceasif.github.io/data-analyst-portfolio/assets/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Md Asif Iqbal, Data Analyst: I turn messy operational data into reports people can trust.">
+<meta property="og:locale" content="en_AU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Md Asif Iqbal | Data Analyst Résumé and Portfolio">
+<meta name="twitter:description" content="Data analyst in Hobart, Tasmania. SQL, R, Python and Power BI projects with data quality and reporting.">
+<meta name="twitter:image" content="https://aceasif.github.io/data-analyst-portfolio/assets/images/og-image.png">
+<meta name="twitter:image:alt" content="Md Asif Iqbal, Data Analyst: I turn messy operational data into reports people can trust.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -51,12 +67,12 @@
   <!-- KEY INDICATORS -->
   <section class="band indicators" aria-labelledby="kpi-h">
     <h2 id="kpi-h" class="sr">Key indicators</h2>
-    <div class="kpis" id="kpis"></div>
+    <div class="kpis" id="kpis"><!-- static:kpis --><div class="kpi"><b>4+</b><span>years in IT and data roles</span></div><div class="kpi"><b>8</b><span>portfolio projects</span></div><div class="kpi"><b>2</b><span>apps live and in use</span></div><div class="kpi"><b>5</b><span>roles at Hydro Tasmania</span></div><!-- /static:kpis --></div>
   </section>
 
   <!-- CAREER CHART -->
   <section class="band" aria-labelledby="career-h">
-    <h2 id="career-h">Seven years of data work, from weather research to the energy market</h2>
+    <h2 id="career-h">From weather research in 2019 to the energy market today</h2>
     <p class="note">Each bar is one role. Hydro Tasmania roles include four graduate rotations before my current position.</p>
     <div class="gantt" id="gantt" role="img" aria-label="Career timeline from 2019 to today"></div>
   </section>
@@ -66,13 +82,186 @@
     <h2 id="proj-h">Projects, each one proving a skill employers ask for</h2>
     <p class="note">Filter by tool. Open a project to read the problem, data, method and findings.</p>
     <div class="chips" id="chips" role="group" aria-label="Filter projects by tool"></div>
-    <div class="cards" id="cards"></div>
+    <div class="cards" id="cards"><!-- static:cards -->
+    <article class="card" id="flight-prices">
+      <span class="status running">Collecting data since Jul 2026</span>
+      <h3>Do Hobart airfares follow a weekly pattern?</h3>
+      <p>Saturday and around 10pm were the most expensive times to fly Hobart to Melbourne or Sydney, based on 166 to 205 hourly fare observations per route. Brisbane showed no pattern. An automated tracker collects the fares every hour.</p>
+      <ul class="tags"><li>Python</li><li>R</li><li>GitHub Actions</li><li>Firestore</li><li>Statistics</li></ul>
+      <details>
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>Travellers often hear that booking at a certain time is cheaper. I wanted to test that claim with real data instead of guessing.</dd>
+          <dt>Data</dt><dd>Hourly fare snapshots from the Travelpayouts Data API for three Hobart routes. I dropped a fourth route (Gold Coast) after it returned almost no usable data.</dd>
+          <dt>Method</dt><dd>GitHub Actions runs a Python collector every hour and stores results in Firestore. A local pipeline exports to CSV, and R (tidyverse, ggplot2) cleans, models and charts the data.</dd>
+          <dt>Findings</dt><dd>After about 4.5 weeks (166 to 205 genuine observations per route), Melbourne and Sydney showed statistically significant hour and weekday effects: Saturday and around 10pm were consistently the most expensive. Brisbane showed no significant pattern. An early ‘Tuesday 3am is cheapest’ hint did not hold up once more data arrived, which is why I check a pattern persists before trusting it.</dd>
+        </dl>
+      </details>
+      <div class="links"><a href="https://github.com/AceAsif" target="_blank" rel="noopener">GitHub ↗</a></div>
+    </article>
+    <article class="card" id="hydro-nem">
+      <span class="status complete">Complete</span>
+      <h3>Tasmanian hydro generation and spot price analysis</h3>
+      <p>Calculated revenue and volume-weighted average price (VWAP) for three Tasmanian hydro stations, showing how timing of generation moves achieved price away from the NEM market average. Rebuilt end to end in R.</p>
+      <ul class="tags"><li>R</li><li>Data cleaning</li><li>Excel</li></ul>
+      <details>
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>Estimate the revenue each station earns and the average price it really achieves, not just the simple average market price.</dd>
+          <dt>Data</dt><dd>Interval generation data for three hydro stations joined to NEM spot price data.</dd>
+          <dt>Method</dt><dd>Cleaned and aligned the generation and price series in R, calculated revenue per interval, then calculated the volume-weighted average price (VWAP) for each station.</dd>
+          <dt>Findings</dt><dd>Produced revenue and VWAP results per station, showing how much a station’s timing of generation moves its achieved price away from the market average.</dd>
+        </dl>
+      </details>
+      
+    </article>
+    <article class="card" id="child-health">
+      <span class="status planned">Starting Dec 2026</span>
+      <h3>Tasmanian child and family health indicators</h3>
+      <p>Will deliver a Power BI dashboard and a printable paginated report of child and family health indicators, built on a SQL Server database with R validation and public ABS and AIHW data.</p>
+      <ul class="tags"><li>SQL</li><li>SQL Server</li><li>R</li><li>Power BI</li><li>Report Builder</li><li>Statistics</li></ul>
+      <details>
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>Health services must report the same indicators internally, statewide and nationally. The numbers need to be accurate, consistent and easy to read.</dd>
+          <dt>Data</dt><dd>Public Australian datasets from the ABS and AIHW. No patient data is used.</dd>
+          <dt>Method</dt><dd>Load data into SQL Server with SSMS and create views for each indicator. Validate and clean in R (missing values, duplicates, out-of-range values). Build a Power BI dashboard and a monthly paginated report in Power BI Report Builder, documented with a data dictionary.</dd>
+          <dt>Findings</dt><dd>Coming soon.</dd>
+        </dl>
+      </details>
+      
+    </article>
+    <article class="card" id="dividend-screener">
+      <span class="status running">Runs weekly</span>
+      <h3>Dividend portfolio screener</h3>
+      <p>Turned a manual review of about 55 share holdings into a weekly rule-based report that flags which holdings no longer fit. The rules can be edited without touching code.</p>
+      <ul class="tags"><li>Python</li><li>SQL</li><li>GitHub Actions</li><li>YAML</li><li>Power BI</li></ul>
+      <details>
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>Reviewing dozens of holdings by hand is slow and inconsistent. I wanted the same rules applied the same way every week.</dd>
+          <dt>Data</dt><dd>Market and dividend data from yfinance, saved as weekly snapshots in SQLite so changes can be tracked over time.</dd>
+          <dt>Method</dt><dd>Rules live in a YAML file (for example, dividend yield above 2.5%, payout ratio guardrails). Python screens each holding, GitHub Actions runs it weekly, and a Power BI dashboard on top of the snapshots is planned.</dd>
+          <dt>Findings</dt><dd>Turned a manual review into a repeatable, rule-based report, and made the rules transparent and easy to change.</dd>
+        </dl>
+      </details>
+      
+    </article>
+    <article class="card" id="bank-insights">
+      <span class="status progress">In progress</span>
+      <h3>Bank Insights: bank statement spending engine</h3>
+      <p>Credit card parser complete and merged: a Python engine that reads bank and credit card statements, sorts every transaction into categories and builds a spending report, with personal details removed automatically.</p>
+      <ul class="tags"><li>Python</li><li>Data cleaning</li><li>Data quality</li></ul>
+      <details>
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>Each bank formats its statements differently, so the data must be extracted, standardised and checked before it can be trusted.</dd>
+          <dt>Data</dt><dd>Bank and credit card statement exports. The repository is private because it handles financial data.</dd>
+          <dt>Method</dt><dd>A separate parser for each bank’s format feeds one standard transaction table. Personal information (names, addresses, account numbers) is redacted after upload. Recurring-charge detection is the next milestone.</dd>
+          <dt>Findings</dt><dd>Credit card parser complete and merged. The same engine supplies data to the budget assistant below.</dd>
+        </dl>
+      </details>
+      
+    </article>
+    <article class="card" id="pa-selena">
+      <span class="status running">Running since Nov 2026</span>
+      <h3>PA Selena: private budget assistant</h3>
+      <p>In day-to-day use since Nov 2026: a Telegram assistant that answers ‘how much have I spent?’ and ‘can I afford this?’ from my own budget data. A local AI model keeps the data on my PC.</p>
+      <ul class="tags"><li>Python</li><li>Local AI (Ollama)</li><li>Telegram API</li></ul>
+      <details>
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>I wanted quick budget answers on my phone without sending financial data to an online service.</dd>
+          <dt>Data</dt><dd>Categorised spending from the Bank Insights engine, compared against my spending plan.</dd>
+          <dt>Method</dt><dd>A Python Telegram bot calls a local language model (qwen3:8b through Ollama) on my PC. Calculations come from the data; the model only explains the answer.</dd>
+          <dt>Findings</dt><dd>A working assistant used day to day, showing how to put AI on top of reliable data while keeping privacy first.</dd>
+        </dl>
+      </details>
+      
+    </article>
+    <article class="card" id="watchnext">
+      <span class="status live">Live</span>
+      <h3>WatchNext: TV and movie tracker with data migration</h3>
+      <p>Migrated 253 shows, 8,441 episode watches and 371 movies into a web app I built after TV Time shut down. Live and used every day.</p>
+      <ul class="tags"><li>React</li><li>Firebase</li><li>TMDB</li><li>Data migration</li></ul>
+      <details>
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>When TV Time closed, years of viewing history were at risk of being lost.</dd>
+          <dt>Data</dt><dd>TV Time export: 253 shows, 8,441 episode watches and 371 movies, matched to the TMDB database.</dd>
+          <dt>Method</dt><dd>Parsed and mapped the export, matched titles to TMDB records, then stored the data locally with Firebase cloud sync.</dd>
+          <dt>Findings</dt><dd>The full history was moved into a working app that I use every day.</dd>
+        </dl>
+      </details>
+      <div class="links"><a href="https://aceasif.github.io/watchnext/" target="_blank" rel="noopener">Open app ↗</a></div>
+    </article>
+    <article class="card" id="vibedeen">
+      <span class="status live">Live on Google Play</span>
+      <h3>VibeDeen: prayer and Quran app on Google Play</h3>
+      <p>Live on Google Play with real users since its September 2026 release: a calm, ad-free Muslim companion app with prayer times, a Quran reader with recitation and a Qibla compass. Designed, built and published by me.</p>
+      <ul class="tags"><li>Flutter</li><li>Dart</li><li>Data integrity</li></ul>
+      <details>
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>Many popular prayer apps are full of ads. I wanted a simple, offline-first alternative people can trust.</dd>
+          <dt>Data</dt><dd>Quran text and translation from verified sources only (never typed by hand or generated by AI), with sources credited in the app.</dd>
+          <dt>Method</dt><dd>Built in Flutter, tested on real devices, passed Google Play’s 12-tester, 14-day closed test, and released to production in September 2026. Updates are shipped in small, tested releases.</dd>
+          <dt>Findings</dt><dd>Live on Google Play with real users, and a full release process: privacy policy, data safety declaration, signed builds and staged rollout.</dd>
+        </dl>
+      </details>
+      <div class="links"><a href="https://play.google.com/store/apps/details?id=com.loopxp.vibedeen" target="_blank" rel="noopener">Google Play ↗</a></div>
+    </article><!-- /static:cards --></div>
   </section>
 
   <!-- EXPERIENCE -->
   <section class="band" id="experience" aria-labelledby="exp-h">
     <h2 id="exp-h">Experience across research, hospitality, software and energy</h2>
-    <ol class="jobs" id="jobs"></ol>
+    <ol class="jobs" id="jobs"><!-- static:jobs -->
+    <li class="job">
+      <time>Feb 2026 to Present</time>
+      <div><h3>IT Data Officer</h3><p class="org">Hydro Tasmania</p>
+      <ul><li>Manage SAP contractor onboarding, offboarding and contract extensions with the IT Vendor Management Office.</li><li>Keep the contractor and vendor dataset accurate (contract numbers, purchase orders, expiry dates) and report it to managers.</li><li>Analyse ServiceNow incident, request, asset and configuration data, and build dashboards for SLA compliance and CMDB data quality.</li></ul></div>
+    </li>
+    <li class="job">
+      <time>Aug 2025 to Feb 2026</time>
+      <div><h3>Data Engineer (graduate rotation)</h3><p class="org">Hydro Tasmania</p>
+      <ul><li>Built Python extracts from Snowflake into Power BI reports.</li><li>Automated reporting pipelines with Matillion, from SAP HANA into Snowflake.</li><li>Led a leave data reconciliation between SAP and Changepoint, resolving discrepancies for HR reporting and audit.</li></ul></div>
+    </li>
+    <li class="job">
+      <time>Feb 2025 to July 2025</time>
+      <div><h3>SAP Security Analyst (graduate rotation)</h3><p class="org">Hydro Tasmania</p>
+      <ul><li>Managed user access during the move to SAP RISE, granting access only to authorised people.</li></ul></div>
+    </li>
+    <li class="job">
+      <time>Aug 2024 to Jan 2025</time>
+      <div><h3>Software Developer (graduate rotation)</h3><p class="org">Hydro Tasmania</p>
+      <ul><li>Maintained trading software for the Spot Trading team (C#, MySQL) and ran daily Scrum meetings.</li></ul></div>
+    </li>
+    <li class="job">
+      <time>Feb 2024 to July 2024</time>
+      <div><h3>Business Analyst (graduate rotation)</h3><p class="org">Hydro Tasmania</p>
+      <ul><li>Built Power BI reports for IT Capex and Opex, analysed timesheet data, and helped write business cases.</li></ul></div>
+    </li>
+    <li class="job">
+      <time>Feb 2023 to June 2023</time>
+      <div><h3>IT &amp; Marketing Manager (part-time)</h3><p class="org">Travel With A Cause</p>
+      <ul><li>IT support, website upkeep and marketing for a not-for-profit.</li></ul></div>
+    </li>
+    <li class="job">
+      <time>Nov 2021 to Feb 2022</time>
+      <div><h3>Data Analyst</h3><p class="org">Federal Group</p>
+      <ul><li>Automated the merging of 500+ Excel files with Azure Data Factory, Logic Apps and Power Query.</li><li>Built Power BI dashboards on Databricks with data quality checks; used R to clean and analyse hotel data.</li></ul></div>
+    </li>
+    <li class="job">
+      <time>Mar 2021 to Nov 2021</time>
+      <div><h3>Software Developer</h3><p class="org">Savage Interactive (Procreate)</p>
+      <ul><li>Built a machine-learning art analysis app for macOS, trained on 1,000+ images.</li></ul></div>
+    </li>
+    <li class="job">
+      <time>Sept 2019 to Jan 2020</time>
+      <div><h3>Data Analyst</h3><p class="org">Monash University</p>
+      <ul><li>Processed over 1 TB of Bureau of Meteorology radiometer data in Python and documented data quality issues.</li></ul></div>
+    </li><!-- /static:jobs --></ol>
   </section>
 
   <!-- SKILLS -->
@@ -80,19 +269,19 @@
     <h2 id="skills-h">Skills, with the evidence behind each one</h2>
     <table class="stack">
       <thead><tr><th>Skill</th><th>Where I have used it</th></tr></thead>
-      <tbody id="skillRows"></tbody>
+      <tbody id="skillRows"><!-- static:skills --><tr><td data-l="Skill">SQL</td><td data-l="Evidence">Snowflake and SAP HANA pipelines (Hydro Tasmania), MySQL (trading software), SQLite snapshots (dividend screener)</td></tr><tr><td data-l="Skill">R</td><td data-l="Evidence">Flight price analysis, hydro generation and spot price analysis, hotel data at Federal Group</td></tr><tr><td data-l="Skill">Python</td><td data-l="Evidence">Snowflake extracts, weather data at Monash, flight tracker, Bank Insights, budget assistant</td></tr><tr><td data-l="Skill">Power BI</td><td data-l="Evidence">Capex/Opex reports, SAP and Changepoint reconciliation, Databricks hotel dashboards</td></tr><tr><td data-l="Skill">Excel</td><td data-l="Evidence">Contractor and vendor registers, timesheet analysis, Power Query merging of 500+ files</td></tr><tr><td data-l="Skill">Data quality</td><td data-l="Evidence">Leave data reconciliation, CMDB data quality dashboards, Bureau of Meteorology data checks</td></tr><tr><td data-l="Skill">Automation</td><td data-l="Evidence">Matillion, Azure Data Factory, Logic Apps, GitHub Actions scheduled jobs</td></tr><tr><td data-l="Skill">Stakeholders</td><td data-l="Evidence">Business cases and requirements, Scrum Master, central contact for SAP contractors and vendors</td></tr><tr><td data-l="Skill">Also</td><td data-l="Evidence">ServiceNow, SAP, Azure, AWS (Cloud Practitioner), Flutter, React, Firebase</td></tr><!-- /static:skills --></tbody>
     </table>
     <h3>Education and certification</h3>
-    <ul class="edu" id="edu"></ul>
+    <ul class="edu" id="edu"><!-- static:edu --><li><strong>Bachelor of ICT (Software Development), ACS accredited</strong>, University of Tasmania (2020 to 2022)</li><li><strong>Electrical and Computer Systems Engineering (1.5 years completed, then transferred to UTAS)</strong>, Monash University (2018 to 2019)</li><li><strong>Professional Year in Information Technology</strong>, Indus Institute, Hobart (2022 to 2023)</li><li><strong>AWS Certified Cloud Practitioner</strong>, Amazon Web Services (2025)</li><!-- /static:edu --></ul>
   </section>
 
   <!-- CONTACT -->
   <section class="band contact" id="contact" aria-labelledby="contact-h">
     <h2 id="contact-h">Let’s talk about your data and reporting needs</h2>
     <ul class="contact-list">
-      <li><span>Email</span><a id="email" href="#"></a></li>
-      <li><span>LinkedIn</span><a id="linkedin" href="#">linkedin.com/in/md-asif-iqbal</a></li>
-      <li><span>GitHub</span><a id="github" href="#">github.com/AceAsif</a></li>
+      <li><span>Email</span><a id="email" href="mailto:asif3678@gmail.com">asif3678@gmail.com</a></li>
+      <li><span>LinkedIn</span><a id="linkedin" href="https://www.linkedin.com/in/md-asif-iqbal-b00477172/">linkedin.com/in/md-asif-iqbal</a></li>
+      <li><span>GitHub</span><a id="github" href="https://github.com/AceAsif">github.com/AceAsif</a></li>
     </ul>
   </section>
 </main>
@@ -102,6 +291,7 @@
 </footer>
 
 <script src="data/projects.js"></script>
+<script src="js/render.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
