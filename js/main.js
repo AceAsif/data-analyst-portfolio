@@ -125,6 +125,10 @@
     label(); readColors(); draw();
   });
 
+  // ---- Back-to-top button: shown once the hero is off-screen ----
+  const toTop = $("toTop");
+  new IntersectionObserver(es => { toTop.hidden = es[0].isIntersecting; }).observe($("summary"));
+
   // ---- Phone menu: one button opens the section links ----
   const top = document.querySelector(".top"), menuBtn = $("menuBtn");
   const setMenu = open => {
