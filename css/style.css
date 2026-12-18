@@ -244,3 +244,6 @@ td:first-child{font-weight:800;color:var(--ink);white-space:nowrap}
   .stack td{display:flow-root;border:0;padding:4px 16px;white-space:normal}
 }
 @media print{.top,.chips,.actions,.hero-fig{display:none}body{background:var(--print-bg);color:var(--print-ink)}.hero-grid{display:block}.band{padding:16px 0}details{display:block}}
+.to-top{position:fixed;right:16px;bottom:16px;z-index:20;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--surface);color:var(--ink);border:1.5px solid var(--blue);box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.to-top:hover{border-color:var(--amber);color:var(--amber-ink)}
+.to-top[hidden]{display:none}
