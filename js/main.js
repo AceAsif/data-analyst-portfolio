@@ -50,6 +50,7 @@
     $("chips").innerHTML = FILTERS.map(f =>
       `<button class="chip" type="button" data-f="${esc(f)}" aria-pressed="${f === active}">${esc(f)}</button>`).join("");
     const list = active === "All" ? P : P.filter(p => p.tools.some(t => t === active || (active === "SQL" && t === "SQL Server")));
+    $("count").textContent = `Showing ${list.length} of ${P.length} projects` + (active === "All" ? "" : ` using ${active}`);
     $("cards").innerHTML = list.length ? list.map(card).join("") : `<p class="empty">No projects with this tool yet.</p>`;
   };
   $("chips").addEventListener("click", e => {
