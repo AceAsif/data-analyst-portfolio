@@ -204,6 +204,7 @@ details dt{font-weight:600;font-size:14px;margin-top:12px}
 details dd{margin:2px 0 0;font-size:15px;color:var(--body)}
 .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-weight:600}
 .links a,.contact-list a{display:inline-flex;align-items:center;min-height:44px}
+.links .permalink{margin-left:auto;color:var(--muted);font-weight:400;font-size:15px}
 .empty{color:var(--muted)}
 
 /* Experience */

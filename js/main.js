@@ -60,6 +60,18 @@
   });
   render();
 
+  // ---- Shareable project links: #project-id opens that case study ----
+  const openFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!P.some(p => p.id === id)) return;
+    if (!document.getElementById(id)) { active = "All"; render(); }
+    const c = document.getElementById(id);
+    c.querySelector("details").open = true;
+    c.scrollIntoView({ block: "start" });
+  };
+  addEventListener("hashchange", openFromHash);
+  openFromHash();
+
   // ---- Experience ----
   $("jobs").innerHTML = J.map(job).join("");
 
