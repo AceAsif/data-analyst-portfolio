@@ -1,0 +1,17 @@
+name: Check
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: JavaScript parses
+        run: for f in js/*.js data/*.js scripts/*.mjs; do node --check "$f"; done
+      - name: Static fallback matches data/projects.js
+        run: node scripts/build-static.mjs --check

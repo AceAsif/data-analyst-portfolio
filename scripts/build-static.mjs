@@ -37,7 +37,9 @@ attr("linkedin", S.linkedin, "linkedin.com/in/md-asif-iqbal");
 attr("github", S.github, "github.com/AceAsif");
 
 if (process.argv.includes("--check")) {
-  if (html !== before) { console.error("index.html is out of date: run node scripts/build-static.mjs"); process.exit(1); }
+  // Ignore CRLF vs LF: Windows checkouts convert line endings
+  const lf = s => s.replace(/\r\n/g, "\n");
+  if (lf(html) !== lf(before)) { console.error("index.html is out of date: run node scripts/build-static.mjs"); process.exit(1); }
   console.log("index.html is in sync with data/projects.js");
 } else {
   writeFileSync(new URL("index.html", root), html);
