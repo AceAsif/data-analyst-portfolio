@@ -9,7 +9,7 @@
 window.SITE = {
   name: "Md Asif Iqbal",
   role: "Data Analyst",
-  location: "Hobart, Tasmania",
+  location: "Australia",
   email: "asif3678@gmail.com",
   linkedin: "https://www.linkedin.com/in/md-asif-iqbal-b00477172/",
   github: "https://github.com/AceAsif",
@@ -147,7 +147,7 @@ window.JOBS = [
 window.EDUCATION = [
   { title: "Bachelor of ICT (Software Development), ACS accredited", org: "University of Tasmania", when: "2020 to 2022" },
   { title: "Electrical and Computer Systems Engineering (1.5 years completed, then transferred to UTAS)", org: "Monash University", when: "2018 to 2019" },
-  { title: "Professional Year in Information Technology", org: "Indus Institute, Hobart", when: "2022 to 2023" },
+  { title: "Professional Year in Information Technology", org: "Indus Institute", when: "2022 to 2023" },
   { title: "AWS Certified Cloud Practitioner", org: "Amazon Web Services", when: "2025" }
 ];
 
