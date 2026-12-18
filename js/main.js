@@ -125,6 +125,19 @@
     label(); readColors(); draw();
   });
 
+  // ---- Print: light colours and every case study open, restored afterwards ----
+  let printState = null;
+  addEventListener("beforeprint", () => {
+    const shut = [...document.querySelectorAll("details:not([open])")];
+    printState = { theme: root.dataset.theme, shut };
+    root.dataset.theme = "light"; shut.forEach(d => d.open = true);
+  });
+  addEventListener("afterprint", () => {
+    if (!printState) return;
+    if (printState.theme) root.dataset.theme = printState.theme; else delete root.dataset.theme;
+    printState.shut.forEach(d => d.open = false); printState = null;
+  });
+
   // ---- Phone menu: one button opens the section links ----
   const top = document.querySelector(".top"), menuBtn = $("menuBtn");
   const setMenu = open => {

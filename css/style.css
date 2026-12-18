@@ -243,4 +243,4 @@ td:first-child{font-weight:800;color:var(--ink);white-space:nowrap}
   .stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}
   .stack td{display:flow-root;border:0;padding:4px 16px;white-space:normal}
 }
-@media print{.top,.chips,.actions,.hero-fig{display:none}body{background:var(--print-bg);color:var(--print-ink)}.hero-grid{display:block}.band{padding:16px 0}details{display:block}}
+@media print{.top,.chips,.actions,.hero-fig,.replay,.foot{display:none}.card,.job,.kpi,tr{break-inside:avoid}h2,h3{break-after:avoid}.gantt .g-bar{transform:none!important}a[href^="http"]::after{content:" (" attr(href) ")";font-size:12px;word-break:break-all}body{background:var(--print-bg);color:var(--print-ink)}.hero-grid{display:block}.band{padding:16px 0}details{display:block}}
