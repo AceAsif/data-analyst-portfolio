@@ -126,6 +126,28 @@
     label(); readColors(); draw();
   });
 
+  // ---- Print: light colours and every case study open, restored afterwards ----
+  let printState = null;
+  addEventListener("beforeprint", () => {
+    const shut = [...document.querySelectorAll("details:not([open])")];
+    printState = { theme: root.dataset.theme, shut };
+    root.dataset.theme = "light"; shut.forEach(d => d.open = true);
+  });
+  addEventListener("afterprint", () => {
+    if (!printState) return;
+    if (printState.theme) root.dataset.theme = printState.theme; else delete root.dataset.theme;
+    printState.shut.forEach(d => d.open = false); printState = null;
+  });
+  // ---- Back-to-top button: shown once the hero is off-screen ----
+  const toTop = $("toTop");
+  new IntersectionObserver(es => { toTop.hidden = es[0].isIntersecting; }).observe($("summary"));
+  // ---- Nav: mark the section currently in view ----
+  const navLinks = [...document.querySelectorAll("#siteNav a")];
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) navLinks.forEach(a => a.setAttribute("aria-current", String(a.hash === "#" + e.target.id)));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  navLinks.forEach(a => { const s = document.querySelector(a.hash); if (s) spy.observe(s); });
+
   // ---- Phone menu: one button opens the section links ----
   const top = document.querySelector(".top"), menuBtn = $("menuBtn");
   const setMenu = open => {
