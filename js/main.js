@@ -125,6 +125,9 @@
     label(); readColors(); draw();
   });
 
+  // ---- Back-to-top button: shown once the hero is off-screen ----
+  const toTop = $("toTop");
+  new IntersectionObserver(es => { toTop.hidden = es[0].isIntersecting; }).observe($("summary"));
   // ---- Nav: mark the section currently in view ----
   const navLinks = [...document.querySelectorAll("#siteNav a")];
   const spy = new IntersectionObserver(es => es.forEach(e => {
