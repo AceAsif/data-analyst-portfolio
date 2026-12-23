@@ -26,7 +26,7 @@
           <dt>Findings</dt><dd>${esc(p.findings)}</dd>
         </dl>
       </details>
-      ${p.links.length ? `<div class="links">${p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>` : ""}
+      <div class="links">${p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}<a class="permalink" href="#${esc(p.id)}" aria-label="Link to this project: ${esc(p.title)}">Link to this project</a></div>
     </article>`;
 
   const job = j => `
