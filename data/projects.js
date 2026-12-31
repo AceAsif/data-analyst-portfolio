@@ -104,6 +104,30 @@ window.PROJECTS = [
     links: [{ label: "Open app", url: "https://aceasif.github.io/watchnext/" }]
   },
   {
+    id: "tas-health",
+    title: "Tasmanian public hospitals: emergency and surgery waiting times",
+    status: "complete", statusText: "Complete",
+    summary: "A Power BI report on emergency department and elective surgery waits at Tasmania's four public hospitals, compared with Australia from 2011-12. In 2024-25, 46.0% of Tasmanian ED patients started treatment on time, against 67.1% nationally.",
+    tools: ["Power BI", "DAX", "Python", "pandas"],
+    problem: "Tasmanians often hear that hospital waits are long. The report asks how quickly ED patients are seen, how Tasmania compares with Australia and clinical benchmarks, and which surgery specialties wait longest.",
+    data: "Public data only: the AIHW MyHospitals API and the Productivity Commission's Report on Government Services 2026, with the ACEM triage benchmarks.",
+    method: "A Python pipeline downloads and cleans the data into a star schema, checked by 22 data tests. The Power BI project is kept in git as text (TMDL model, PBIR report): 37 documented DAX measures, a hospital drill-through, tooltips and a benchmark table.",
+    findings: "Tasmania was 21.1 points below Australia on patients seen on time in 2024-25, and the report shows where the gap is largest by hospital and triage category.",
+    links: []
+  },
+  {
+    id: "breachmap",
+    title: "BreachMap AU: map of Australian cyber incidents",
+    status: "live", statusText: "Live",
+    summary: "A public website that maps 259 cyber incidents reported against Australian organisations in 2026, with filters, monthly trends, hacker group pages and open data downloads.",
+    tools: ["React", "TypeScript", "d3-geo", "Python"],
+    problem: "News about data breaches is scattered. People want to see what happened, where, and whether an organisation they use was affected.",
+    data: "Incidents collected from public news and official notices, each with its source link, sector, state, attack type and status (claimed, confirmed or attempted). A weekly Python collector finds new stories for review.",
+    method: "Built a static React and TypeScript site with a d3-geo map of the states, filters, a month-by-month timeline player, a stats page and share links. The data is also published as CSV and JSON.",
+    findings: "Every incident in 2026 is in one place, with its source, and the data is open for anyone to reuse.",
+    links: [{ label: "Open site", url: "https://aceasif.github.io/breachmap-au/" }, { label: "GitHub", url: "https://github.com/AceAsif/breachmap-au" }]
+  },
+  {
     id: "vibedeen",
     title: "VibeDeen: prayer and Quran app on Google Play",
     status: "live", statusText: "Live on Google Play",

@@ -1,3 +1,15 @@
+# Progress - Two new project cards (feature plan Jan 2027, portfolio 1 and 2)
+Branch: feature/new-project-cards (made from main)
+Last updated: 2027-01-01
+
+## Done
+- data/projects.js: Tasmanian hospital waiting times (Power BI, complete) and BreachMap AU (live
+  site + public GitHub). index.html rebuilt with scripts/build-static.mjs; --check is in sync.
+- The Tas Health card has no GitHub link: that repo is private (plan question for Boss).
+
+## Next step
+- Owner: check the wording, then merge. Add a GitHub link to the Tas Health card if the repo goes public.
+
 # Progress - 10 portfolio features
 Branch: docs/feature-report (one branch per feature, see docs/FEATURE_PLAN.md)
 Last updated: 2026-12-18
