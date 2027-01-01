@@ -28,13 +28,14 @@ for (const [name, body] of Object.entries(parts)) {
 }
 // Contact links: real hrefs so they work without JavaScript
 const attr = (id, href, text) => {
-  const re = new RegExp(`<a id="${id}" href="[^"]*">[^<]*</a>`);
+  const re = new RegExp(`<a id="${id}" href="[^"]*"([^>]*)>[^<]*</a>`);
   if (!re.test(html)) throw new Error(`index.html is missing <a id="${id}">`);
-  html = html.replace(re, `<a id="${id}" href="${R.esc(href)}">${R.esc(text)}</a>`);
+  html = html.replace(re, (_, rest) => `<a id="${id}" href="${R.esc(href)}"${rest}>${R.esc(text)}</a>`);
 };
 attr("email", "mailto:" + S.email, S.email);
 attr("linkedin", S.linkedin, "linkedin.com/in/md-asif-iqbal");
 attr("github", S.github, "github.com/AceAsif");
+attr("linkedinBtn", S.linkedin, "Message me on LinkedIn ↗");
 
 if (process.argv.includes("--check")) {
   // Ignore CRLF vs LF: Windows checkouts convert line endings
