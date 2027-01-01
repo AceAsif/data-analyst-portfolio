@@ -48,6 +48,9 @@
   // Status groups use the status field in data/projects.js
   const STATUSES = { "Any status": null, "Live": ["live", "running"], "Complete": ["complete"], "In progress": ["progress", "planned"] };
   let status = "Any status";
+  // Search: every typed word must appear somewhere in the project's text
+  let words = [];
+  const text = p => [p.title, p.summary, p.problem, p.data, p.method, p.findings, p.statusText, ...p.tools].join(" ").toLowerCase();
 
   const chips = list => list.map(f => `<button class="chip" type="button" data-f="${esc(f)}">${esc(f)}</button>`).join("");
   $("chips").innerHTML = chips(FILTERS);
@@ -57,9 +60,10 @@
     $("chips").querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === active));
     $("statusChips").querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === status));
     const list = P.filter(p => (active === "All" || p.tools.some(t => t === active || (active === "SQL" && t === "SQL Server")))
-      && (!STATUSES[status] || STATUSES[status].includes(p.status)));
+      && (!STATUSES[status] || STATUSES[status].includes(p.status))
+      && words.every(w => text(p).includes(w)));
     $("count").textContent = `Showing ${list.length} of ${P.length} projects` + (active === "All" ? "" : ` using ${active}`)
-      + (STATUSES[status] ? ` (${status.toLowerCase()})` : "");
+      + (STATUSES[status] ? ` (${status.toLowerCase()})` : "") + (words.length ? ` matching "${$("q").value.trim()}"` : "");
     $("cards").innerHTML = list.length ? list.map(card).join("") : `<p class="empty">No projects match this filter yet.</p>`;
   };
   $("chips").addEventListener("click", e => {
@@ -72,13 +76,15 @@
     const b = e.target.closest(".chip"); if (!b) return;
     status = b.dataset.f; render();
   });
+  $("searchBox").hidden = false;
+  $("q").addEventListener("input", e => { words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean); render(); });
   render();
 
   // ---- Shareable project links: #project-id opens that case study ----
   const openFromHash = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     if (!P.some(p => p.id === id)) return;
-    if (!document.getElementById(id)) { active = "All"; status = "Any status"; render(); }
+    if (!document.getElementById(id)) { active = "All"; status = "Any status"; words = []; $("q").value = ""; render(); }
     const c = document.getElementById(id);
     c.querySelector("details").open = true;
     c.scrollIntoView({ block: "start" });
