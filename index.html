@@ -75,7 +75,7 @@
   <!-- KEY INDICATORS -->
   <section class="band indicators" aria-labelledby="kpi-h">
     <h2 id="kpi-h" class="sr">Key indicators</h2>
-    <div class="kpis" id="kpis"><!-- static:kpis --><div class="kpi"><b>4+</b><span>years in IT and data roles</span></div><div class="kpi"><b>8</b><span>portfolio projects</span></div><div class="kpi"><b>2</b><span>apps live and in use</span></div><div class="kpi"><b>5</b><span>roles at Hydro Tasmania</span></div><!-- /static:kpis --></div>
+    <div class="kpis" id="kpis"><!-- static:kpis --><div class="kpi"><b>4+</b><span>years in IT and data roles</span></div><div class="kpi"><b>10</b><span>portfolio projects</span></div><div class="kpi"><b>3</b><span>apps live and in use</span></div><div class="kpi"><b>5</b><span>roles at Hydro Tasmania</span></div><!-- /static:kpis --></div>
   </section>
 
   <!-- CAREER CHART -->
@@ -203,6 +203,38 @@
         </dl>
       </details>
       <div class="links"><a href="https://aceasif.github.io/watchnext/" target="_blank" rel="noopener">Open app ↗</a><a class="permalink" href="#watchnext" aria-label="Link to this project: WatchNext: TV and movie tracker with data migration">Link to this project</a></div>
+    </article>
+    <article class="card" id="tas-health">
+      <span class="status complete">Complete</span>
+      <h3>Tasmanian public hospitals: emergency and surgery waiting times</h3>
+      <p>A Power BI report on emergency department and elective surgery waits at Tasmania&#39;s four public hospitals, compared with Australia from 2011-12. In 2024-25, 46.0% of Tasmanian ED patients started treatment on time, against 67.1% nationally.</p>
+      <ul class="tags"><li>Power BI</li><li>DAX</li><li>Python</li><li>pandas</li></ul>
+      <details>
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>Tasmanians often hear that hospital waits are long. The report asks how quickly ED patients are seen, how Tasmania compares with Australia and clinical benchmarks, and which surgery specialties wait longest.</dd>
+          <dt>Data</dt><dd>Public data only: the AIHW MyHospitals API and the Productivity Commission&#39;s Report on Government Services 2026, with the ACEM triage benchmarks.</dd>
+          <dt>Method</dt><dd>A Python pipeline downloads and cleans the data into a star schema, checked by 22 data tests. The Power BI project is kept in git as text (TMDL model, PBIR report): 37 documented DAX measures, a hospital drill-through, tooltips and a benchmark table.</dd>
+          <dt>Findings</dt><dd>Tasmania was 21.1 points below Australia on patients seen on time in 2024-25, and the report shows where the gap is largest by hospital and triage category.</dd>
+        </dl>
+      </details>
+      <div class="links"><a class="permalink" href="#tas-health" aria-label="Link to this project: Tasmanian public hospitals: emergency and surgery waiting times">Link to this project</a></div>
+    </article>
+    <article class="card" id="breachmap">
+      <span class="status live">Live</span>
+      <h3>BreachMap AU: map of Australian cyber incidents</h3>
+      <p>A public website that maps 259 cyber incidents reported against Australian organisations in 2026, with filters, monthly trends, hacker group pages and open data downloads.</p>
+      <ul class="tags"><li>React</li><li>TypeScript</li><li>d3-geo</li><li>Python</li></ul>
+      <details>
+        <summary>Read the case study</summary>
+        <dl>
+          <dt>Problem</dt><dd>News about data breaches is scattered. People want to see what happened, where, and whether an organisation they use was affected.</dd>
+          <dt>Data</dt><dd>Incidents collected from public news and official notices, each with its source link, sector, state, attack type and status (claimed, confirmed or attempted). A weekly Python collector finds new stories for review.</dd>
+          <dt>Method</dt><dd>Built a static React and TypeScript site with a d3-geo map of the states, filters, a month-by-month timeline player, a stats page and share links. The data is also published as CSV and JSON.</dd>
+          <dt>Findings</dt><dd>Every incident in 2026 is in one place, with its source, and the data is open for anyone to reuse.</dd>
+        </dl>
+      </details>
+      <div class="links"><a href="https://aceasif.github.io/breachmap-au/" target="_blank" rel="noopener">Open site ↗</a><a href="https://github.com/AceAsif/breachmap-au" target="_blank" rel="noopener">GitHub ↗</a><a class="permalink" href="#breachmap" aria-label="Link to this project: BreachMap AU: map of Australian cyber incidents">Link to this project</a></div>
     </article>
     <article class="card" id="vibedeen">
       <span class="status live">Live on Google Play</span>
