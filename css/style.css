@@ -182,6 +182,11 @@ nav a[aria-current=true]{color:var(--amber-ink);box-shadow:inset 0 -2px 0 var(--
 
 /* Filter chips */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips+.chips{margin-top:-12px}
+.search{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 16px}
+.search label{font-weight:600}
+.search input{min-height:44px;width:min(100%,360px);padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+.search input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .chip{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:400;cursor:pointer}
 .chip:hover{border-color:var(--blue)}
 .chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on-blue);font-weight:600}
@@ -245,7 +250,7 @@ td:first-child{font-weight:800;color:var(--ink);white-space:nowrap}
   .stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}
   .stack td{display:flow-root;border:0;padding:4px 16px;white-space:normal}
 }
-@media print{.top,.chips,.actions,.hero-fig,.replay,.foot{display:none}.card,.job,.kpi,tr{break-inside:avoid}h2,h3{break-after:avoid}.gantt .g-bar{transform:none!important}a[href^="http"]::after{content:" (" attr(href) ")";font-size:12px;word-break:break-all}body{background:var(--print-bg);color:var(--print-ink)}.hero-grid{display:block}.band{padding:16px 0}details{display:block}}
+@media print{.top,.chips,.search,.actions,.hero-fig,.replay,.foot{display:none}.card,.job,.kpi,tr{break-inside:avoid}h2,h3{break-after:avoid}.gantt .g-bar{transform:none!important}a[href^="http"]::after{content:" (" attr(href) ")";font-size:12px;word-break:break-all}body{background:var(--print-bg);color:var(--print-ink)}.hero-grid{display:block}.band{padding:16px 0}details{display:block}}
 @media print{.top,.chips,.actions,.hero-fig{display:none}body{background:var(--print-bg);color:var(--print-ink)}.hero-grid{display:block}.band{padding:16px 0}details{display:block}}
 .count{margin:-8px auto 16px;font-size:15px}
 .count:empty{display:none}
