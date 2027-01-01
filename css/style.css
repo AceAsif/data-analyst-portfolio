@@ -156,7 +156,7 @@ nav a[aria-current=true]{color:var(--amber-ink);box-shadow:inset 0 -2px 0 var(--
 .indicators{padding-top:0;padding-bottom:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .kpi{padding:28px 16px 28px 0}
-.kpi b{display:block;font-size:clamp(32px,4vw,42px);font-weight:800;color:var(--blue);line-height:1}
+.kpi b{display:block;font-size:clamp(32px,4vw,42px);font-weight:800;color:var(--blue);line-height:1;font-variant-numeric:tabular-nums}
 .kpi span{display:block;margin-top:8px;color:var(--muted);font-size:15px}
 @media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 

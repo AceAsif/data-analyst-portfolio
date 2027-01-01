@@ -38,6 +38,20 @@
     const g = $("gantt"); g.classList.add("anim");
     const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { g.classList.add("go"); io.disconnect(); } }, { threshold: 0.2 });
     io.observe(g);
+    // Key indicator numbers count up from 0 once seen (same reduced-motion rule)
+    const nums = [...$("kpis").querySelectorAll("b")].map(b => ({ b, n: parseInt(b.textContent, 10), rest: b.textContent.replace(/^\d+/, "") }))
+      .filter(x => x.n > 0);
+    const count = t0 => {
+      const k = Math.min(1, (performance.now() - t0) / 900), e = 1 - Math.pow(1 - k, 3);
+      nums.forEach(x => { x.b.textContent = Math.round(x.n * e) + x.rest; });
+      if (k < 1) requestAnimationFrame(() => count(t0));
+    };
+    const kio = new IntersectionObserver(es => { if (es[0].isIntersecting) { kio.disconnect(); count(performance.now()); } }, { threshold: 0.5 });
+    // Screen readers get the real number in a hidden copy, never the moving one
+    nums.forEach(x => { x.b.insertAdjacentHTML("beforebegin", `<span class="sr">${esc(x.b.textContent)}</span>`); x.b.setAttribute("aria-hidden", "true"); x.b.textContent = "0" + x.rest; });
+    kio.observe($("kpis"));
+    // Printing before the row was seen: show the real numbers, not 0
+    addEventListener("beforeprint", () => { kio.disconnect(); count(-1e9); });
   }
 
   // ---- Project filter chips + cards ----
