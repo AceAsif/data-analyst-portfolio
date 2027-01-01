@@ -27,15 +27,16 @@ Plan items that turned out to be built already, or covered by another feature:
 - 5 (Skills matrix): already built (Skills section, tool chips)
 - 13 (Project tag filter by tool): already built (Skills section, tool chips)
 
-## Built, PR open (1)
+## Built, PR open (2)
 
 Built and tested, waiting for review. Nothing here is merged.
 
 | PR | Feature | Plan item | Opened |
 |---|---|---|---|
 | #15 | Add a status filter for projects | 21 | 2027-01-02 |
+| #16 | Add a search box for projects | 41 | 2027-01-02 |
 
-## Remaining planned (45)
+## Remaining planned (44)
 
 | Item | Feature | What it does | Size | Risk or note |
 |---|---|---|---|---|
@@ -74,7 +75,6 @@ Built and tested, waiting for review. Nothing here is merged.
 | 38 | Notebooks | Python notebooks as HTML pages | M | - |
 | 39 | Community section | Shoutloop and volunteer work | S | - |
 | 40 | Blog feed | RSS for the blog (Part 1, item 20) | S | Needs 20 |
-| 41 | Project search | Search across project text | S | - |
 | 42 | Keyboard check | Keyboard-only navigation fixed | S | - |
 | 43 | Sitemap dates | Last-changed dates from git | S | - |
 | 44 | Link checker | CI finds broken links | S | - |
