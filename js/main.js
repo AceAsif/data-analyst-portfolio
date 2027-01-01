@@ -82,7 +82,7 @@
 
   // ---- Contact ----
   $("email").textContent = S.email; $("email").href = "mailto:" + S.email;
-  $("linkedin").href = S.linkedin; $("github").href = S.github;
+  $("linkedin").href = $("linkedinBtn").href = S.linkedin; $("github").href = S.github;
 
   // ---- Hero: messy dots gather into a bar chart ----
   const cv = $("heroCanvas"), ctx = cv.getContext("2d"), phaseEl = $("phase"), replay = $("replay");
