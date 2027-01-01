@@ -9,6 +9,7 @@ My résumé and data project portfolio website, hosted on GitHub Pages at https:
 - `data/projects.js` — **edit this file** to add projects, jobs and education
 - `assets/images/profile.jpg` — profile photo
 - `assets/resume.pdf` — downloadable résumé
+- `scripts/check-size.mjs` — performance budget: the home page's own files must stay under 200 KB (also runs in CI)
 
 ## Add a project
 Copy one block in `PROJECTS` inside `data/projects.js`, change the text, commit and push.

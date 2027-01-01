@@ -85,7 +85,10 @@ None.
 
 ## Nice to have
 
-- Nothing noted yet.
+- Theme colour for the browser bar follows the light theme too (from the audit of #18).
+- Remember the status filter and search text in the URL (from the audit of #15, #16).
+- Hide the empty filter button rows when JavaScript is off (from the audit of #15).
+- Add the icon links to accessibility.html once #18 and #19 are both merged.
 
 ## Improvements needed (bugs, audit findings, tech debt)
 
