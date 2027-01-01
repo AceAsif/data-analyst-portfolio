@@ -27,12 +27,15 @@ Plan items that turned out to be built already, or covered by another feature:
 - 5 (Skills matrix): already built (Skills section, tool chips)
 - 13 (Project tag filter by tool): already built (Skills section, tool chips)
 
-## Built, PR open (0)
+## Built, PR open (1)
 
-None.
+Built and tested, waiting for review. Nothing here is merged.
 
+| PR | Feature | Plan item | Opened |
+|---|---|---|---|
+| #21 | Count up the key indicator numbers | 28 | 2027-01-02 |
 
-## Remaining planned (46)
+## Remaining planned (45)
 
 | Item | Feature | What it does | Size | Risk or note |
 |---|---|---|---|---|
@@ -59,7 +62,6 @@ None.
 | 25 | Reading list | Books and courses | S | - |
 | 26 | Talks | Presentations you gave | S | - |
 | 27 | Repo numbers | Commits and last update pulled at build | S | GitHub API limit |
-| 28 | Counting KPIs | Numbers count up when seen | S | Respect reduce motion |
 | 29 | Preview image per project | A link preview picture for each project | S | - |
 | 30 | Accessibility statement | A short page | S | - |
 | 31 | Performance budget | CI fails if the page gets too heavy | S | - |
