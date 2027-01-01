@@ -1,12 +1,12 @@
-// Finds broken links in the site's HTML pages. Run: node scripts/check-links.mjs
+// Finds broken links in the HTML pages at the site root. Run: node scripts/check-links.mjs
 // Local links: the file must exist and any #anchor must be an id in that page.
 // Web links: 404, 410 or an unknown host fails; other errors (LinkedIn blocks robots) only warn.
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import assert from "node:assert";
 
-const PAGES = ["index.html", "404.html"];
 const SITE = "/data-analyst-portfolio/"; // GitHub Pages path, used by 404.html's <base>
 const root = new URL("../", import.meta.url);
+const PAGES = readdirSync(root).filter(f => f.endsWith(".html")); // every page at the site root
 const read = f => readFileSync(new URL(f, root), "utf8");
 
 // href/src of <a>, <link>, <script> and <img>; preconnect hints are not pages
