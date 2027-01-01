@@ -27,12 +27,15 @@ Plan items that turned out to be built already, or covered by another feature:
 - 5 (Skills matrix): already built (Skills section, tool chips)
 - 13 (Project tag filter by tool): already built (Skills section, tool chips)
 
-## Built, PR open (0)
+## Built, PR open (1)
 
-None.
+Built and tested, waiting for review. Nothing here is merged.
 
+| PR | Feature | Plan item | Opened |
+|---|---|---|---|
+| #15 | Add a status filter for projects | 21 | 2027-01-02 |
 
-## Remaining planned (46)
+## Remaining planned (45)
 
 | Item | Feature | What it does | Size | Risk or note |
 |---|---|---|---|---|
@@ -52,7 +55,6 @@ None.
 | 18 | Accessibility audit | Fix contrast, focus and the alt text on all images | S | - |
 | 19 | Privacy-friendly visit count | GoatCounter (free) | S | **Third-party script**: needs a privacy note |
 | 20 | Blog / notes page | Short write-ups from Markdown files | M | - |
-| 21 | Status filter | Filter projects by Live / Complete / In progress | S | - |
 | 22 | Screenshots per theme | Light and dark screenshots swap with the theme | S | - |
 | 23 | Recommendations | Real quotes from managers (with permission) | S | Ask people first |
 | 24 | Portfolio PDF | A downloadable PDF of the whole site | S | - |
