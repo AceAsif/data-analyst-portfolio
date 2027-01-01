@@ -45,6 +45,10 @@
   let active = "All";
   try { active = localStorage.getItem("filter") || "All"; } catch (e) {}
   if (!FILTERS.includes(active)) active = "All";
+  // Job links: ?for=powerbi (or python, sql, r…) opens the page with that tool's projects
+  const slug = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const forTool = FILTERS.find(f => f !== "All" && slug(f) === slug(new URLSearchParams(location.search).get("for") || ""));
+  if (forTool) active = forTool;
 
   const render = () => {
     $("chips").innerHTML = FILTERS.map(f =>
@@ -72,6 +76,7 @@
   };
   addEventListener("hashchange", openFromHash);
   openFromHash();
+  if (forTool && !location.hash) $("projects").scrollIntoView({ block: "start" });
 
   // ---- Experience ----
   $("jobs").innerHTML = J.map(job).join("");
