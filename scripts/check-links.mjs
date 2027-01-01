@@ -5,6 +5,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import assert from "node:assert";
 
 const SITE = "/data-analyst-portfolio/"; // GitHub Pages path, used by 404.html's <base>
+const LIVE = "https://aceasif.github.io" + SITE;
 const root = new URL("../", import.meta.url);
 const PAGES = readdirSync(root).filter(f => f.endsWith(".html")); // every page at the site root
 const read = f => readFileSync(new URL(f, root), "utf8");
@@ -21,9 +22,9 @@ const bad = [], warn = [], web = new Set();
 for (const page of PAGES) {
   for (const link of new Set(links(read(page)))) {
     if (/^mailto:/.test(link)) continue;
-    if (/^https?:/.test(link)) { web.add(link); continue; }
-    let [path, hash] = link.split("#");
-    path = path.split("?")[0].replace(SITE, "").replace(/^\.?\//, "");
+    if (/^https?:/.test(link) && !link.startsWith(LIVE)) { web.add(link); continue; }
+    let [path, hash] = link.split("#"); // links to this site's live URL are checked as local files
+    path = path.split("?")[0].replace(LIVE, "").replace(SITE, "").replace(/^\.?\//, "");
     if (path === "" || path.endsWith("/")) path += "index.html";
     if (!link.startsWith("#") && !existsSync(new URL(path, root))) { bad.push(`${page}: ${link} (no such file)`); continue; }
     if (hash && /\.html$/.test(path) && !ids(link.startsWith("#") ? page : path).has(decodeURIComponent(hash))) bad.push(`${page}: ${link} (no id="${hash}")`);
