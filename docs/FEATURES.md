@@ -27,12 +27,15 @@ Plan items that turned out to be built already, or covered by another feature:
 - 5 (Skills matrix): already built (Skills section, tool chips)
 - 13 (Project tag filter by tool): already built (Skills section, tool chips)
 
-## Built, PR open (0)
+## Built, PR open (1)
 
-None.
+Built and tested, waiting for review. Nothing here is merged.
 
+| PR | Feature | Plan item | Opened |
+|---|---|---|---|
+| #22 | Add last-changed dates to the sitemap | 43 | 2027-01-02 |
 
-## Remaining planned (46)
+## Remaining planned (45)
 
 | Item | Feature | What it does | Size | Risk or note |
 |---|---|---|---|---|
@@ -74,7 +77,6 @@ None.
 | 40 | Blog feed | RSS for the blog (Part 1, item 20) | S | Needs 20 |
 | 41 | Project search | Search across project text | S | - |
 | 42 | Keyboard check | Keyboard-only navigation fixed | S | - |
-| 43 | Sitemap dates | Last-changed dates from git | S | - |
 | 44 | Link checker | CI finds broken links | S | - |
 | 45 | App icon | Favicon and manifest | S | - |
 | 46 | Demo videos | 30-second clips of each app | M | File size |
