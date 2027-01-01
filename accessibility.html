@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<title>Accessibility | Md Asif Iqbal</title>
+<meta name="description" content="How the Md Asif Iqbal portfolio site supports keyboard, screen reader and reduced-motion users, and what is still limited.">
+<link rel="canonical" href="https://aceasif.github.io/data-analyst-portfolio/accessibility.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="band prose" id="main">
+  <p><a href="./">← Back to the portfolio</a></p>
+  <h1>Accessibility</h1>
+  <p class="lead">This site should work for everyone. The target is WCAG 2.2 level AA. No outside expert has audited it yet.</p>
+
+  <h2>What was checked</h2>
+  <p>Last checked on 2 January 2027 with Lighthouse in Chrome: the accessibility score was 100 on desktop and on mobile, in the dark theme and in the light theme. Automated tools do not find every problem, so the points below were also checked one by one in a browser.</p>
+
+  <h2>What works</h2>
+  <ul>
+    <li>A "Skip to content" link is the first thing the Tab key reaches.</li>
+    <li>Every link and button can be reached with the keyboard and shows a clear focus ring.</li>
+    <li>The page has a header, navigation, main content and footer, so screen readers can jump between them.</li>
+    <li>Every image has alt text. The hero animation and the career chart have text labels.</li>
+    <li>If your device asks for reduced motion, the hero animation stays still and the career chart does not animate.</li>
+    <li>There is a dark theme and a light theme.</li>
+    <li>The page fits a 320 pixel wide screen without sideways scrolling.</li>
+    <li>All projects, jobs and skills still show if JavaScript is turned off.</li>
+  </ul>
+
+  <h2>Known limits</h2>
+  <ul>
+    <li>The career chart is a picture of dates. The same jobs and dates are written out as text in the Experience section.</li>
+    <li>The hero bar chart is an illustration, not real data.</li>
+    <li>Links to other sites (GitHub, Google Play, the live apps) are outside this page and were not checked here.</li>
+  </ul>
+
+  <h2>Tell me about a problem</h2>
+  <p>If something does not work for you, please use the contact links on the <a href="./#contact">home page</a>.</p>
+</main>
+</body>
+</html>
