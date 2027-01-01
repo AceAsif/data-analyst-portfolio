@@ -27,12 +27,15 @@ Plan items that turned out to be built already, or covered by another feature:
 - 5 (Skills matrix): already built (Skills section, tool chips)
 - 13 (Project tag filter by tool): already built (Skills section, tool chips)
 
-## Built, PR open (0)
+## Built, PR open (1)
 
-None.
+Built and tested, waiting for review. Nothing here is merged.
 
+| PR | Feature | Plan item | Opened |
+|---|---|---|---|
+| #24 | Add a Message me on LinkedIn button | 32 | 2027-01-02 |
 
-## Remaining planned (46)
+## Remaining planned (45)
 
 | Item | Feature | What it does | Size | Risk or note |
 |---|---|---|---|---|
@@ -63,7 +66,6 @@ None.
 | 29 | Preview image per project | A link preview picture for each project | S | - |
 | 30 | Accessibility statement | A short page | S | - |
 | 31 | Performance budget | CI fails if the page gets too heavy | S | - |
-| 32 | LinkedIn contact button | Instead of email (decided in Part 1) | S | - |
 | 33 | Two résumés | Data analyst and BI developer versions | S | - |
 | 34 | Job landing pages | `?for=powerbi` highlights matching projects | M | - |
 | 35 | Proof links | Each skill links to exact code lines | S | Public repos only |
