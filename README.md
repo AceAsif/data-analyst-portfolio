@@ -9,6 +9,7 @@ My résumé and data project portfolio website, hosted on GitHub Pages at https:
 - `data/projects.js` — **edit this file** to add projects, jobs and education
 - `assets/images/profile.jpg` — profile photo
 - `assets/resume.pdf` — downloadable résumé
+- `lighthouserc.json` — Lighthouse CI: fails if accessibility drops below 95 or performance below 80 (runs in CI)
 
 ## Add a project
 Copy one block in `PROJECTS` inside `data/projects.js`, change the text, commit and push.

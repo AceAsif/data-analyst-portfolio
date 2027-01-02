@@ -15,3 +15,12 @@ jobs:
         run: for f in js/*.js data/*.js scripts/*.mjs; do node --check "$f"; done
       - name: Static fallback matches data/projects.js
         run: node scripts/build-static.mjs --check
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Lighthouse scores (accessibility 95+, performance 80+)
+        run: npx -y @lhci/cli@0.14.0 autorun
