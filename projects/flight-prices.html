@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<title>Do Hobart airfares follow a weekly pattern? | Md Asif Iqbal</title>
+<meta name="description" content="Saturday and around 10pm were the most expensive times to fly Hobart to Melbourne or Sydney, based on 166 to 205 hourly fare observations per route. Brisbane showed no pattern. An automated tracker collects the fares every hour.">
+<link rel="canonical" href="https://aceasif.github.io/data-analyst-portfolio/projects/flight-prices.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Do Hobart airfares follow a weekly pattern?">
+<meta property="og:description" content="Saturday and around 10pm were the most expensive times to fly Hobart to Melbourne or Sydney, based on 166 to 205 hourly fare observations per route. Brisbane showed no pattern. An automated tracker collects the fares every hour.">
+<meta property="og:url" content="https://aceasif.github.io/data-analyst-portfolio/projects/flight-prices.html">
+<meta property="og:image" content="https://aceasif.github.io/data-analyst-portfolio/assets/images/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<main class="band case" id="main">
+  <p><a href="../#flight-prices">← Back to all projects</a></p>
+  <span class="status running">Collecting data since Jul 2026</span>
+  <h1>Do Hobart airfares follow a weekly pattern?</h1>
+  <p class="lead">Saturday and around 10pm were the most expensive times to fly Hobart to Melbourne or Sydney, based on 166 to 205 hourly fare observations per route. Brisbane showed no pattern. An automated tracker collects the fares every hour.</p>
+  <ul class="tags"><li>Python</li><li>R</li><li>GitHub Actions</li><li>Firestore</li><li>Statistics</li></ul>
+  <h2>Problem</h2><p>Travellers often hear that booking at a certain time is cheaper. I wanted to test that claim with real data instead of guessing.</p>
+  <h2>Data</h2><p>Hourly fare snapshots from the Travelpayouts Data API for three Hobart routes. I dropped a fourth route (Gold Coast) after it returned almost no usable data.</p>
+  <h2>Method</h2><p>GitHub Actions runs a Python collector every hour and stores results in Firestore. A local pipeline exports to CSV, and R (tidyverse, ggplot2) cleans, models and charts the data.</p>
+  <h2>Findings</h2><p>After about 4.5 weeks (166 to 205 genuine observations per route), Melbourne and Sydney showed statistically significant hour and weekday effects: Saturday and around 10pm were consistently the most expensive. Brisbane showed no significant pattern. An early ‘Tuesday 3am is cheapest’ hint did not hold up once more data arrived, which is why I check a pattern persists before trusting it.</p>
+  <div class="links"><a href="https://github.com/AceAsif" target="_blank" rel="noopener">GitHub ↗</a></div>
+</main>
+<footer class="foot"><p>By Md Asif Iqbal. <a href="../">See the whole portfolio</a></p></footer>
+</body>
+</html>

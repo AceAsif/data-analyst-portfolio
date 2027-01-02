@@ -238,6 +238,7 @@ td:first-child{font-weight:800;color:var(--ink);white-space:nowrap}
 #linkedin{white-space:nowrap}
 .foot{padding:20px max(5vw,16px);color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line)}
 .foot p{margin:0}
+.case{max-width:80ch;margin:0 auto}.case h2{margin-top:32px;font-size:24px}
 
 @media(max-width:600px){
   table{font-size:14px}
