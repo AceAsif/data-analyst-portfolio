@@ -26,6 +26,8 @@ Plan items that turned out to be built already, or covered by another feature:
 
 - 5 (Skills matrix): already built (Skills section, tool chips)
 - 13 (Project tag filter by tool): already built (Skills section, tool chips)
+- 18 (Accessibility audit): checked 2 Jan 2027, nothing to fix: Lighthouse accessibility 100 (desktop, mobile, dark, light), every image has alt text, every Tab stop shows a focus ring
+- 42 (Keyboard check): checked 2 Jan 2027: skip link, menu (Escape returns focus), case studies and back-to-top work by keyboard. The one bug (filter buttons lost focus after Enter) is fixed in #15
 
 ## Built, PR open (0)
 
@@ -49,7 +51,6 @@ None.
 | 15 | Contact by mailto | A simple email button (no form service) | S | Shows an email address publicly. Your choice |
 | 16 | Dashboard screenshots gallery | A lightbox of report screenshots | S | - |
 | 17 | Bengali / English toggle | The page in two languages | M | Human-checked Bengali |
-| 18 | Accessibility audit | Fix contrast, focus and the alt text on all images | S | - |
 | 19 | Privacy-friendly visit count | GoatCounter (free) | S | **Third-party script**: needs a privacy note |
 | 20 | Blog / notes page | Short write-ups from Markdown files | M | - |
 | 21 | Status filter | Filter projects by Live / Complete / In progress | S | - |
@@ -73,7 +74,6 @@ None.
 | 39 | Community section | Shoutloop and volunteer work | S | - |
 | 40 | Blog feed | RSS for the blog (Part 1, item 20) | S | Needs 20 |
 | 41 | Project search | Search across project text | S | - |
-| 42 | Keyboard check | Keyboard-only navigation fixed | S | - |
 | 43 | Sitemap dates | Last-changed dates from git | S | - |
 | 44 | Link checker | CI finds broken links | S | - |
 | 45 | App icon | Favicon and manifest | S | - |

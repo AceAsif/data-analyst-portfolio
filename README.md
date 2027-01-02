@@ -7,7 +7,8 @@ My résumé and data project portfolio website, hosted on GitHub Pages at https:
 - `css/style.css` — design (government report style, hydro teal)
 - `js/main.js` — builds the page from the data file
 - `data/projects.js` — **edit this file** to add projects, jobs and education
-- `assets/images/profile.jpg` — profile photo
+- `assets/images/profile.jpg` — profile photo (full size, used for link previews)
+- `assets/images/profile-184.webp` — small copy shown on the page (centre square, 184 px). Remake it if you change the photo
 - `assets/resume.pdf` — downloadable résumé
 
 ## Add a project

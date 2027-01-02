@@ -14,7 +14,7 @@ window.SITE = {
   linkedin: "https://www.linkedin.com/in/md-asif-iqbal-b00477172/",
   github: "https://github.com/AceAsif",
   resume: "assets/resume.pdf",                 // TODO: add your resume PDF here
-  photo: "assets/images/profile.jpg"           // TODO: add your photo here
+  photo: "assets/images/profile-184.webp"      // small copy of profile.jpg for the page (184 px, WebP)
 };
 
 // status: "live" | "running" | "complete" | "progress" | "planned"
