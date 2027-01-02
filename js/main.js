@@ -130,12 +130,14 @@
   // ---- Theme toggle: dark by default, light remembered in localStorage ----
   const root = document.documentElement, themeBtn = $("themeBtn");
   const label = () => themeBtn.setAttribute("aria-label", root.dataset.theme === "light" ? "Switch to dark theme" : "Switch to light theme");
-  themeBtn.hidden = false; label();
+  // Browser bar colour (phones) follows the page background of the chosen theme
+  const barColour = () => document.querySelector('meta[name="theme-color"]').setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim());
+  themeBtn.hidden = false; label(); barColour();
   themeBtn.addEventListener("click", () => {
     const light = root.dataset.theme !== "light";
     if (light) root.dataset.theme = "light"; else delete root.dataset.theme;
     try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
-    label(); readColors(); draw();
+    label(); barColour(); readColors(); draw();
   });
 
   // ---- Print: light colours and every case study open, restored afterwards ----
