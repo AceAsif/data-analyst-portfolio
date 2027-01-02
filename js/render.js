@@ -26,7 +26,7 @@
           <dt>Findings</dt><dd>${esc(p.findings)}</dd>
         </dl>
       </details>
-      <div class="links">${p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}<a class="permalink" href="#${esc(p.id)}" aria-label="Link to this project: ${esc(p.title)}">Link to this project</a></div>
+      <div class="links">${p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}<a href="projects/${esc(p.id)}.html">Case study page</a><a class="permalink" href="#${esc(p.id)}" aria-label="Link to this project: ${esc(p.title)}">Link to this project</a></div>
     </article>`;
 
   const job = j => `
@@ -39,5 +39,44 @@
   const skill = ([s, w]) => `<tr><td data-l="Skill">${esc(s)}</td><td data-l="Evidence">${esc(w)}</td></tr>`;
   const edu = x => `<li><strong>${esc(x.title)}</strong>, ${esc(x.org)} (${esc(x.when)})</li>`;
 
-  root.RENDER = { esc, fmt, kpis, card, job, skill, edu };
+  // One stand-alone page per project, written to projects/<id>.html by scripts/build-static.mjs
+  const LIVE = "https://aceasif.github.io/data-analyst-portfolio/";
+  const page = (p, S) => `<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<title>${esc(p.title)} | ${esc(S.name)}</title>
+<meta name="description" content="${esc(p.summary)}">
+<link rel="canonical" href="${LIVE}projects/${esc(p.id)}.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="${esc(p.title)}">
+<meta property="og:description" content="${esc(p.summary)}">
+<meta property="og:url" content="${LIVE}projects/${esc(p.id)}.html">
+<meta property="og:image" content="${LIVE}assets/images/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<main class="band case" id="main">
+  <p><a href="../#${esc(p.id)}">← Back to all projects</a></p>
+  <span class="status ${esc(p.status)}">${esc(p.statusText)}</span>
+  <h1>${esc(p.title)}</h1>
+  <p class="lead">${esc(p.summary)}</p>
+  <ul class="tags">${p.tools.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+  <h2>Problem</h2><p>${esc(p.problem)}</p>
+  <h2>Data</h2><p>${esc(p.data)}</p>
+  <h2>Method</h2><p>${esc(p.method)}</p>
+  <h2>Findings</h2><p>${esc(p.findings)}</p>
+  <div class="links">${p.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>
+</main>
+<footer class="foot"><p>By ${esc(S.name)}. <a href="../">See the whole portfolio</a></p></footer>
+</body>
+</html>
+`;
+
+  root.RENDER = { esc, fmt, kpis, card, job, skill, edu, page };
 })(typeof window !== "undefined" ? window : globalThis);
