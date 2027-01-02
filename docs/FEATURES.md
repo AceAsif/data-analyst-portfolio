@@ -27,15 +27,16 @@ Plan items that turned out to be built already, or covered by another feature:
 - 5 (Skills matrix): already built (Skills section, tool chips)
 - 13 (Project tag filter by tool): already built (Skills section, tool chips)
 
-## Built, PR open (1)
+## Built, PR open (2)
 
 Built and tested, waiting for review. Nothing here is merged.
 
 | PR | Feature | Plan item | Opened |
 |---|---|---|---|
 | #32 | Add a Try SQL demo on the project data | 8 | 2027-01-02 |
+| #34 | Add sample queries to the SQL demo | 36 | 2027-01-02 |
 
-## Remaining planned (45)
+## Remaining planned (44)
 
 | Item | Feature | What it does | Size | Risk or note |
 |---|---|---|---|---|
@@ -69,7 +70,6 @@ Built and tested, waiting for review. Nothing here is merged.
 | 33 | Two résumés | Data analyst and BI developer versions | S | - |
 | 34 | Job landing pages | `?for=powerbi` highlights matching projects | M | - |
 | 35 | Proof links | Each skill links to exact code lines | S | Public repos only |
-| 36 | SQL samples | A gallery of SQL queries | S | - |
 | 37 | DAX snippets | The best measures from Tas Health | S | - |
 | 38 | Notebooks | Python notebooks as HTML pages | M | - |
 | 39 | Community section | Shoutloop and volunteer work | S | - |
