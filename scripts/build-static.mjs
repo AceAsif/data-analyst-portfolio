@@ -45,6 +45,9 @@ if (process.argv.includes("--check")) {
   if (lf(html) !== lf(before)) { console.error("index.html is out of date: run node scripts/build-static.mjs"); process.exit(1); }
   const stale = Object.keys(pages).filter(f => !existsSync(new URL(f, root)) || lf(read(f)) !== lf(pages[f]));
   if (stale.length) { console.error(`Out of date: ${stale.join(", ")}: run node scripts/build-static.mjs`); process.exit(1); }
+  // Each project page must be listed in sitemap.xml (added by hand, so other tools can add <lastmod>)
+  const map = read("sitemap.xml"), unlisted = Object.keys(pages).filter(f => !map.includes(`/data-analyst-portfolio/${f}</loc>`));
+  if (unlisted.length) { console.error(`Add to sitemap.xml: ${unlisted.join(", ")}`); process.exit(1); }
   console.log("index.html and projects/*.html are in sync with data/projects.js");
 } else {
   writeFileSync(new URL("index.html", root), html);

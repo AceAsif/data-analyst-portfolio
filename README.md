@@ -11,4 +11,4 @@ My résumé and data project portfolio website, hosted on GitHub Pages at https:
 - `assets/resume.pdf` — downloadable résumé
 
 ## Add a project
-Copy one block in `PROJECTS` inside `data/projects.js`, change the text, then run `node scripts/build-static.mjs` (it updates `index.html` and writes the case study page `projects/<id>.html`), commit and push.
+Copy one block in `PROJECTS` inside `data/projects.js`, change the text, then run `node scripts/build-static.mjs` (it updates `index.html` and writes the case study page `projects/<id>.html`), add that page to `sitemap.xml` (the check tells you if you forget), commit and push.
