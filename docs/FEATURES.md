@@ -27,7 +27,7 @@ Plan items that turned out to be built already, or covered by another feature:
 - 5 (Skills matrix): already built (Skills section, tool chips)
 - 13 (Project tag filter by tool): already built (Skills section, tool chips)
 
-## Built, PR open (3)
+## Built, PR open (4)
 
 Built and tested, waiting for review. Nothing here is merged.
 
@@ -36,6 +36,7 @@ Built and tested, waiting for review. Nothing here is merged.
 | #15 | Add a status filter for projects | 21 | 2027-01-02 |
 | #16 | Add a search box for projects | 41 | 2027-01-02 |
 | #37 | Hide the filter rows when JavaScript is off | - | 2027-01-02 |
+| #38 | Keep the status filter and search in the address | - | 2027-01-02 |
 
 ## Remaining planned (44)
 
