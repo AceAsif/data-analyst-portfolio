@@ -27,13 +27,14 @@ Plan items that turned out to be built already, or covered by another feature:
 - 5 (Skills matrix): already built (Skills section, tool chips)
 - 13 (Project tag filter by tool): already built (Skills section, tool chips)
 
-## Built, PR open (1)
+## Built, PR open (2)
 
 Built and tested, waiting for review. Nothing here is merged.
 
 | PR | Feature | Plan item | Opened |
 |---|---|---|---|
 | #31 | Add a case study page for each project | 4 | 2027-01-02 |
+| #35 | List the case study pages in the sitemap | - | 2027-01-02 |
 
 ## Remaining planned (45)
 
