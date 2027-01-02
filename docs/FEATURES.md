@@ -29,12 +29,15 @@ Plan items that turned out to be built already, or covered by another feature:
 - 18 (Accessibility audit): checked 2 Jan 2027, nothing to fix: Lighthouse accessibility 100 (desktop, mobile, dark, light), every image has alt text, every Tab stop shows a focus ring
 - 42 (Keyboard check): checked 2 Jan 2027: skip link, menu (Escape returns focus), case studies and back-to-top work by keyboard. The one bug (filter buttons lost focus after Enter) is fixed in #15
 
-## Built, PR open (0)
+## Built, PR open (1)
 
-None.
+Built and tested, waiting for review. Nothing here is merged.
 
+| PR | Feature | Plan item | Opened |
+|---|---|---|---|
+| #25 | Use a small WebP copy of the profile photo | 9 | 2027-01-02 |
 
-## Remaining planned (46)
+## Remaining planned (43)
 
 | Item | Feature | What it does | Size | Risk or note |
 |---|---|---|---|---|
@@ -43,7 +46,6 @@ None.
 | 6 | Certificates section | Shows certificates with links to verify them | S | - |
 | 7 | Live GitHub stats | Recent repos and commit activity from the GitHub API | S | API rate limit. Public data |
 | 8 | In-browser SQL demo | Run SQL on a small public dataset (sql.js) | M | Adds a ~1 MB library |
-| 9 | Image optimisation | WebP images and lazy loading for faster loads | S | - |
 | 10 | Lighthouse CI | CI fails if performance or accessibility scores drop | S | - |
 | 11 | Word résumé download | A .docx version next to the PDF | S | - |
 | 12 | Experience timeline | A visual timeline of jobs and study | S | - |
