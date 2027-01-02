@@ -134,6 +134,7 @@ nav a[aria-current=true]{color:var(--amber-ink);box-shadow:inset 0 -2px 0 var(--
 .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;border:1.5px solid var(--blue);color:var(--ink);text-decoration:none;font-weight:600}
 .btn:hover{background:var(--surface);color:var(--ink)}
+button.btn{background:none;font:inherit;font-weight:600;cursor:pointer}
 .btn.primary{background:var(--amber);border-color:var(--amber);color:var(--on-accent);font-weight:800}
 .btn.primary:hover{filter:brightness(1.08);background:var(--amber);color:var(--on-accent)}
 .btn:active,.chip:active,nav a:active,.replay:active{transform:translateY(1px)}
