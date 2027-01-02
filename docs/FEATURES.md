@@ -27,12 +27,15 @@ Plan items that turned out to be built already, or covered by another feature:
 - 5 (Skills matrix): already built (Skills section, tool chips)
 - 13 (Project tag filter by tool): already built (Skills section, tool chips)
 
-## Built, PR open (0)
+## Built, PR open (1)
 
-None.
+Built and tested, waiting for review. Nothing here is merged.
 
+| PR | Feature | Plan item | Opened |
+|---|---|---|---|
+| #30 | List every tool used, with project counts | 49 | 2027-01-02 |
 
-## Remaining planned (46)
+## Remaining planned (45)
 
 | Item | Feature | What it does | Size | Risk or note |
 |---|---|---|---|---|
@@ -80,7 +83,6 @@ None.
 | 46 | Demo videos | 30-second clips of each app | M | File size |
 | 47 | STAR stories | Problem → action → result stories | S | - |
 | 48 | Data ethics note | How you handle private data | S | - |
-| 49 | Tools page | The tools you use | S | - |
 | 50 | Availability badge | An "Open to work" badge | S | - |
 
 ## Nice to have
