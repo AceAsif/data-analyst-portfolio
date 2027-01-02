@@ -318,12 +318,13 @@
       <button class="btn" id="sqlLoad" type="button">Load the SQL demo (about 700 KB)</button>
       <div id="sqlBox" hidden>
         <label for="sqlQ">Your query</label>
-        <textarea id="sqlQ" rows="4" spellcheck="false">SELECT tool, COUNT(*) AS projects
+        <textarea id="sqlQ" rows="6" spellcheck="false">SELECT tool, COUNT(*) AS projects
 FROM project_tools
 GROUP BY tool
 ORDER BY projects DESC, tool
 LIMIT 5;</textarea>
         <button class="btn primary" id="sqlRun" type="button">Run query</button>
+        <div class="chips" id="sqlSamples" role="group" aria-label="Sample queries"></div>
         <p class="note" id="sqlMsg" role="status" aria-live="polite"></p>
         <div class="sql-out" id="sqlOut"></div>
       </div>

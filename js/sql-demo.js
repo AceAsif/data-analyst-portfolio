@@ -52,6 +52,38 @@
     }
   };
   $("sqlRun").addEventListener("click", run);
+
+  // Sample queries: each button puts its SQL in the box and runs it
+  const SAMPLES = {
+    "Tools by project count": `SELECT tool, COUNT(*) AS projects
+FROM project_tools
+GROUP BY tool
+ORDER BY projects DESC, tool
+LIMIT 5;`,
+    "Projects by status": `SELECT status, COUNT(*) AS projects
+FROM projects
+GROUP BY status
+ORDER BY projects DESC;`,
+    "Projects using Python and R": `SELECT p.title
+FROM projects p
+JOIN project_tools a ON a.project_id = p.id AND a.tool = 'Python'
+JOIN project_tools b ON b.project_id = p.id AND b.tool = 'R';`,
+    "Tool count per project": `SELECT p.title, COUNT(t.tool) AS tools
+FROM projects p
+LEFT JOIN project_tools t ON t.project_id = p.id
+GROUP BY p.id
+ORDER BY tools DESC, p.title;`,
+    "Live projects and their tools": `SELECT p.title, GROUP_CONCAT(t.tool, ', ') AS tools
+FROM projects p
+JOIN project_tools t ON t.project_id = p.id
+WHERE p.status = 'live'
+GROUP BY p.id;`
+  };
+  $("sqlSamples").innerHTML = Object.keys(SAMPLES).map(k => `<button class="chip" type="button">${esc(k)}</button>`).join("");
+  $("sqlSamples").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    $("sqlQ").value = SAMPLES[b.textContent]; run();
+  });
   // Ctrl+Enter (or Cmd+Enter) in the box runs the query
   $("sqlQ").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
 }

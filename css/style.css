@@ -212,6 +212,7 @@ details dd{margin:2px 0 0;font-size:15px;color:var(--body)}
 .sql button.btn{font:inherit;font-weight:600;cursor:pointer}
 .sql button.btn:not(.primary){background:none}
 .sql-out{overflow-x:auto}
+#sqlSamples{margin:16px 0 0}
 .sql-out td,.sql-out th{padding:8px 14px}
 .links .permalink{margin-left:auto;color:var(--muted);font-weight:400;font-size:15px}
 .empty{color:var(--muted)}
