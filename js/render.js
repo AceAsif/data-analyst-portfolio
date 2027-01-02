@@ -54,7 +54,10 @@
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.summary)}">
 <meta property="og:url" content="${LIVE}projects/${esc(p.id)}.html">
-<meta property="og:image" content="${LIVE}assets/images/og-image.png">
+<meta property="og:image" content="${LIVE}assets/images/og/${esc(p.id)}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
