@@ -10,6 +10,9 @@
   img.src = S.photo;
   img.addEventListener("error", () => { img.style.display = "none"; });
   $("resumeLink").href = S.resume;
+  // The print styles already lay the page out as a clean document; the browser's print dialog saves it as PDF
+  $("pdfBtn").hidden = false;
+  $("pdfBtn").addEventListener("click", () => print());
 
   // ---- Key indicators ----
   $("kpis").innerHTML = kpis(P, J);
