@@ -1,8 +1,8 @@
 // Writes the no-JavaScript fallback into index.html from data/projects.js, using the same
 // templates as the browser (js/render.js). Run after editing the data:
-//   node scripts/build-static.mjs          update index.html
-//   node scripts/build-static.mjs --check  exit 1 if index.html is out of date
-import { readFileSync, writeFileSync } from "node:fs";
+//   node scripts/build-static.mjs          update index.html and write projects/<id>.html
+//   node scripts/build-static.mjs --check  exit 1 if any of them is out of date
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 
 const root = new URL("../", import.meta.url);
@@ -36,12 +36,19 @@ attr("email", "mailto:" + S.email, S.email);
 attr("linkedin", S.linkedin, "linkedin.com/in/md-asif-iqbal");
 attr("github", S.github, "github.com/AceAsif");
 
+// One case study page per project
+const pages = Object.fromEntries(P.map(p => [`projects/${p.id}.html`, R.page(p, S)]));
+
 if (process.argv.includes("--check")) {
   // Ignore CRLF vs LF: Windows checkouts convert line endings
   const lf = s => s.replace(/\r\n/g, "\n");
   if (lf(html) !== lf(before)) { console.error("index.html is out of date: run node scripts/build-static.mjs"); process.exit(1); }
-  console.log("index.html is in sync with data/projects.js");
+  const stale = Object.keys(pages).filter(f => !existsSync(new URL(f, root)) || lf(read(f)) !== lf(pages[f]));
+  if (stale.length) { console.error(`Out of date: ${stale.join(", ")}: run node scripts/build-static.mjs`); process.exit(1); }
+  console.log("index.html and projects/*.html are in sync with data/projects.js");
 } else {
   writeFileSync(new URL("index.html", root), html);
-  console.log(html === before ? "index.html already up to date" : "index.html updated");
+  mkdirSync(new URL("projects/", root), { recursive: true });
+  for (const [f, body] of Object.entries(pages)) writeFileSync(new URL(f, root), body);
+  console.log(html === before ? "index.html already up to date" : "index.html updated", `and ${Object.keys(pages).length} project pages written`);
 }

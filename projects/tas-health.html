@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<title>Tasmanian public hospitals: emergency and surgery waiting times | Md Asif Iqbal</title>
+<meta name="description" content="A Power BI report on emergency department and elective surgery waits at Tasmania&#39;s four public hospitals, compared with Australia from 2011-12. In 2024-25, 46.0% of Tasmanian ED patients started treatment on time, against 67.1% nationally.">
+<link rel="canonical" href="https://aceasif.github.io/data-analyst-portfolio/projects/tas-health.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tasmanian public hospitals: emergency and surgery waiting times">
+<meta property="og:description" content="A Power BI report on emergency department and elective surgery waits at Tasmania&#39;s four public hospitals, compared with Australia from 2011-12. In 2024-25, 46.0% of Tasmanian ED patients started treatment on time, against 67.1% nationally.">
+<meta property="og:url" content="https://aceasif.github.io/data-analyst-portfolio/projects/tas-health.html">
+<meta property="og:image" content="https://aceasif.github.io/data-analyst-portfolio/assets/images/og/tas-health.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<main class="band case" id="main">
+  <p><a href="../#tas-health">← Back to all projects</a></p>
+  <span class="status complete">Complete</span>
+  <h1>Tasmanian public hospitals: emergency and surgery waiting times</h1>
+  <p class="lead">A Power BI report on emergency department and elective surgery waits at Tasmania&#39;s four public hospitals, compared with Australia from 2011-12. In 2024-25, 46.0% of Tasmanian ED patients started treatment on time, against 67.1% nationally.</p>
+  <ul class="tags"><li>Power BI</li><li>DAX</li><li>Python</li><li>pandas</li></ul>
+  <h2>Problem</h2><p>Tasmanians often hear that hospital waits are long. The report asks how quickly ED patients are seen, how Tasmania compares with Australia and clinical benchmarks, and which surgery specialties wait longest.</p>
+  <h2>Data</h2><p>Public data only: the AIHW MyHospitals API and the Productivity Commission&#39;s Report on Government Services 2026, with the ACEM triage benchmarks.</p>
+  <h2>Method</h2><p>A Python pipeline downloads and cleans the data into a star schema, checked by 22 data tests. The Power BI project is kept in git as text (TMDL model, PBIR report): 37 documented DAX measures, a hospital drill-through, tooltips and a benchmark table.</p>
+  <h2>Findings</h2><p>Tasmania was 21.1 points below Australia on patients seen on time in 2024-25, and the report shows where the gap is largest by hospital and triage category.</p>
+  <div class="links"></div>
+</main>
+<footer class="foot"><p>By Md Asif Iqbal. <a href="../">See the whole portfolio</a></p></footer>
+</body>
+</html>

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <!-- Source for assets/images/og-image.png (1200x630). Re-render with headless Chrome:
-     chrome --headless --screenshot=assets/images/og-image.png --window-size=1200,630 --hide-scrollbars scripts/og-image.html -->
+     chrome --headless --screenshot=assets/images/og-image.png --window-size=1200,630 --hide-scrollbars scripts/og-image.html
+     Project previews: add ?<project id>, e.g. scripts/og-image.html?tas-health -> assets/images/og/tas-health.png
+     (the title and status come from data/projects.js; re-render after changing a project's title) -->
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
@@ -32,5 +34,15 @@ h1{margin:0;font-size:52px;line-height:1.08;font-weight:800}
     <i style="height:52%"></i><i style="height:63%"></i><i style="height:78%"></i><i style="height:92%"></i>
   </div>
 </div>
+<script src="../data/projects.js"></script>
+<script>
+  // ?<project id>: show that project's title and status instead of the site headline
+  const p = (window.PROJECTS || []).find(x => x.id === location.search.slice(1));
+  if (p) {
+    document.querySelector("h1").textContent = p.title;
+    document.querySelector("h1").style.fontSize = "46px";
+    document.querySelector(".role").textContent = "Data Analyst · " + p.statusText;
+  }
+</script>
 </body>
 </html>
