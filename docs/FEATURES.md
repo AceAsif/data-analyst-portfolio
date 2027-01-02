@@ -27,12 +27,15 @@ Plan items that turned out to be built already, or covered by another feature:
 - 5 (Skills matrix): already built (Skills section, tool chips)
 - 13 (Project tag filter by tool): already built (Skills section, tool chips)
 
-## Built, PR open (0)
+## Built, PR open (1)
 
-None.
+Built and tested, waiting for review. Nothing here is merged.
 
+| PR | Feature | Plan item | Opened |
+|---|---|---|---|
+| #26 | Add a Save the whole site as PDF button | 24 | 2027-01-02 |
 
-## Remaining planned (46)
+## Remaining planned (45)
 
 | Item | Feature | What it does | Size | Risk or note |
 |---|---|---|---|---|
@@ -55,7 +58,6 @@ None.
 | 21 | Status filter | Filter projects by Live / Complete / In progress | S | - |
 | 22 | Screenshots per theme | Light and dark screenshots swap with the theme | S | - |
 | 23 | Recommendations | Real quotes from managers (with permission) | S | Ask people first |
-| 24 | Portfolio PDF | A downloadable PDF of the whole site | S | - |
 | 25 | Reading list | Books and courses | S | - |
 | 26 | Talks | Presentations you gave | S | - |
 | 27 | Repo numbers | Commits and last update pulled at build | S | GitHub API limit |
