@@ -312,6 +312,22 @@
       <thead><tr><th>Skill</th><th>Where I have used it</th></tr></thead>
       <tbody id="skillRows"><!-- static:skills --><tr><td data-l="Skill">SQL</td><td data-l="Evidence">Snowflake and SAP HANA pipelines (Hydro Tasmania), MySQL (trading software), SQLite snapshots (dividend screener)</td></tr><tr><td data-l="Skill">R</td><td data-l="Evidence">Flight price analysis, hydro generation and spot price analysis, hotel data at Federal Group</td></tr><tr><td data-l="Skill">Python</td><td data-l="Evidence">Snowflake extracts, weather data at Monash, flight tracker, Bank Insights, budget assistant</td></tr><tr><td data-l="Skill">Power BI</td><td data-l="Evidence">Capex/Opex reports, SAP and Changepoint reconciliation, Databricks hotel dashboards</td></tr><tr><td data-l="Skill">Excel</td><td data-l="Evidence">Contractor and vendor registers, timesheet analysis, Power Query merging of 500+ files</td></tr><tr><td data-l="Skill">Data quality</td><td data-l="Evidence">Leave data reconciliation, CMDB data quality dashboards, Bureau of Meteorology data checks</td></tr><tr><td data-l="Skill">Automation</td><td data-l="Evidence">Matillion, Azure Data Factory, Logic Apps, GitHub Actions scheduled jobs</td></tr><tr><td data-l="Skill">Stakeholders</td><td data-l="Evidence">Business cases and requirements, Scrum Master, central contact for SAP contractors and vendors</td></tr><tr><td data-l="Skill">Also used</td><td data-l="Evidence">ServiceNow, SAP, Azure, AWS (Cloud Practitioner), Flutter, React, Firebase</td></tr><!-- /static:skills --></tbody>
     </table>
+    <div class="sql" id="sqlDemo" hidden>
+      <h3 id="sql-h">Try SQL on this site's project data</h3>
+      <p class="note">Two tables: <code>projects</code> (id, title, status) and <code>project_tools</code> (project_id, tool). It runs in your browser with SQLite (sql.js, downloaded from cdnjs when you press Load). Your queries never leave your browser.</p>
+      <button class="btn" id="sqlLoad" type="button">Load the SQL demo (about 700 KB)</button>
+      <div id="sqlBox" hidden>
+        <label for="sqlQ">Your query</label>
+        <textarea id="sqlQ" rows="4" spellcheck="false">SELECT tool, COUNT(*) AS projects
+FROM project_tools
+GROUP BY tool
+ORDER BY projects DESC, tool
+LIMIT 5;</textarea>
+        <button class="btn primary" id="sqlRun" type="button">Run query</button>
+        <p class="note" id="sqlMsg" role="status" aria-live="polite"></p>
+        <div class="sql-out" id="sqlOut"></div>
+      </div>
+    </div>
     <h3>Education and certification</h3>
     <ul class="edu" id="edu"><!-- static:edu --><li><strong>Bachelor of ICT (Software Development), ACS accredited</strong>, University of Tasmania (2020 to 2022)</li><li><strong>Electrical and Computer Systems Engineering (1.5 years completed, then transferred to UTAS)</strong>, Monash University (2018 to 2019)</li><li><strong>Professional Year in Information Technology</strong>, Indus Institute (2022 to 2023)</li><li><strong>AWS Certified Cloud Practitioner</strong>, Amazon Web Services (2025)</li><!-- /static:edu --></ul>
   </section>
@@ -337,5 +353,6 @@
 <script src="data/projects.js"></script>
 <script src="js/render.js"></script>
 <script src="js/main.js"></script>
+<script src="js/sql-demo.js"></script>
 </body>
 </html>
