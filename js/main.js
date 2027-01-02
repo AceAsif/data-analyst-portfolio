@@ -55,6 +55,7 @@
   const chips = list => list.map(f => `<button class="chip" type="button" data-f="${esc(f)}">${esc(f)}</button>`).join("");
   $("chips").innerHTML = chips(FILTERS);
   $("statusChips").innerHTML = chips(Object.keys(STATUSES));
+  $("chips").hidden = $("statusChips").hidden = false; // empty rows stay hidden without JavaScript
   const render = () => {
     // Only flip aria-pressed so the pressed button keeps keyboard focus
     $("chips").querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === active));
