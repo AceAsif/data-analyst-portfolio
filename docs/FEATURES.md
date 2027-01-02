@@ -27,12 +27,15 @@ Plan items that turned out to be built already, or covered by another feature:
 - 5 (Skills matrix): already built (Skills section, tool chips)
 - 13 (Project tag filter by tool): already built (Skills section, tool chips)
 
-## Built, PR open (0)
+## Built, PR open (1)
 
-None.
+Built and tested, waiting for review. Nothing here is merged.
 
+| PR | Feature | Plan item | Opened |
+|---|---|---|---|
+| #27 | Run Lighthouse in CI with score limits | 10 | 2027-01-02 |
 
-## Remaining planned (46)
+## Remaining planned (45)
 
 | Item | Feature | What it does | Size | Risk or note |
 |---|---|---|---|---|
@@ -42,7 +45,6 @@ None.
 | 7 | Live GitHub stats | Recent repos and commit activity from the GitHub API | S | API rate limit. Public data |
 | 8 | In-browser SQL demo | Run SQL on a small public dataset (sql.js) | M | Adds a ~1 MB library |
 | 9 | Image optimisation | WebP images and lazy loading for faster loads | S | - |
-| 10 | Lighthouse CI | CI fails if performance or accessibility scores drop | S | - |
 | 11 | Word résumé download | A .docx version next to the PDF | S | - |
 | 12 | Experience timeline | A visual timeline of jobs and study | S | - |
 | 14 | "Now" section | What you are learning or building this month | S | - |
