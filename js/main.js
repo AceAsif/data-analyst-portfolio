@@ -51,6 +51,18 @@
   // Search: every typed word must appear somewhere in the project's text
   let words = [];
   const text = p => [p.title, p.summary, p.problem, p.data, p.method, p.findings, p.statusText, ...p.tools].join(" ").toLowerCase();
+  const toWords = v => v.toLowerCase().split(/\s+/).filter(Boolean);
+  // Status and search live in the address (?status=in-progress&q=python) so a filtered view can be shared
+  const urlKey = s => s.toLowerCase().replace(/ /g, "-");
+  const params = new URLSearchParams(location.search);
+  status = Object.keys(STATUSES).find(k => STATUSES[k] && urlKey(k) === params.get("status")) || status;
+  $("q").value = params.get("q") || ""; words = toWords($("q").value);
+  const saveUrl = () => {
+    const u = new URL(location.href);
+    STATUSES[status] ? u.searchParams.set("status", urlKey(status)) : u.searchParams.delete("status");
+    $("q").value.trim() ? u.searchParams.set("q", $("q").value.trim()) : u.searchParams.delete("q");
+    history.replaceState(null, "", u);
+  };
 
   const chips = list => list.map(f => `<button class="chip" type="button" data-f="${esc(f)}">${esc(f)}</button>`).join("");
   $("chips").innerHTML = chips(FILTERS);
@@ -75,17 +87,17 @@
   });
   $("statusChips").addEventListener("click", e => {
     const b = e.target.closest(".chip"); if (!b) return;
-    status = b.dataset.f; render();
+    status = b.dataset.f; render(); saveUrl();
   });
   $("searchBox").hidden = false;
-  $("q").addEventListener("input", e => { words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean); render(); });
+  $("q").addEventListener("input", e => { words = toWords(e.target.value); render(); saveUrl(); });
   render();
 
   // ---- Shareable project links: #project-id opens that case study ----
   const openFromHash = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     if (!P.some(p => p.id === id)) return;
-    if (!document.getElementById(id)) { active = "All"; status = "Any status"; words = []; $("q").value = ""; render(); }
+    if (!document.getElementById(id)) { active = "All"; status = "Any status"; words = []; $("q").value = ""; render(); saveUrl(); }
     const c = document.getElementById(id);
     c.querySelector("details").open = true;
     c.scrollIntoView({ block: "start" });
