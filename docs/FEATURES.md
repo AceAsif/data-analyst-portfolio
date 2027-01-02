@@ -85,7 +85,12 @@ None.
 
 ## Nice to have
 
-- Nothing noted yet.
+- Performance budget also for accessibility.html and 404.html (audit of #20).
+- Check the sitemap dates in a weekly job instead of by hand (audit of #22).
+- `?for=` could also take a status, e.g. `?for=powerbi&status=live` (audit of #23, after #15).
+- If #28 and #29 both merge, mention the GitHub API call in the "does not track you" line (audit of #29).
+- Run Lighthouse on accessibility.html too (audit of #27, after #19).
+- Remake profile-184.webp automatically when profile.jpg changes (audit of #25).
 
 ## Improvements needed (bugs, audit findings, tech debt)
 
