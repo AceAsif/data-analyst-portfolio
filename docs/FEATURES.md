@@ -27,13 +27,14 @@ Plan items that turned out to be built already, or covered by another feature:
 - 5 (Skills matrix): already built (Skills section, tool chips)
 - 13 (Project tag filter by tool): already built (Skills section, tool chips)
 
-## Built, PR open (1)
+## Built, PR open (2)
 
 Built and tested, waiting for review. Nothing here is merged.
 
 | PR | Feature | Plan item | Opened |
 |---|---|---|---|
 | #18 | Add a favicon and web manifest | 45 | 2027-01-02 |
+| #36 | Match the browser bar colour to the theme | - | 2027-01-02 |
 
 ## Remaining planned (45)
 
