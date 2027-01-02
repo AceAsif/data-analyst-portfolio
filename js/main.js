@@ -73,6 +73,19 @@
   addEventListener("hashchange", openFromHash);
   openFromHash();
 
+  // ---- Latest public GitHub repos (stays hidden if the API fails or hits its hourly limit) ----
+  fetch("https://api.github.com/users/" + S.github.split("/").pop() + "/repos?sort=pushed&per_page=10")
+    .then(r => r.ok ? r.json() : [])
+    .then(repos => {
+      const list = repos.filter(r => !r.fork).slice(0, 5);
+      if (!list.length) return;
+      const day = iso => new Date(iso).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" });
+      $("ghList").innerHTML = list.map(r => `<li><a href="${esc(r.html_url)}" target="_blank" rel="noopener">${esc(r.name)} ↗</a>`
+        + `<span>${esc([r.language, "updated " + day(r.pushed_at)].filter(Boolean).join(" · "))}</span></li>`).join("");
+      $("ghActivity").hidden = false;
+    })
+    .catch(() => {});
+
   // ---- Experience ----
   $("jobs").innerHTML = J.map(job).join("");
 
