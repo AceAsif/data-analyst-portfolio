@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<title>Dividend portfolio screener | Md Asif Iqbal</title>
+<meta name="description" content="Turned a manual review of about 55 share holdings into a weekly rule-based report that flags which holdings no longer fit. The rules can be edited without touching code.">
+<link rel="canonical" href="https://aceasif.github.io/data-analyst-portfolio/projects/dividend-screener.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Dividend portfolio screener">
+<meta property="og:description" content="Turned a manual review of about 55 share holdings into a weekly rule-based report that flags which holdings no longer fit. The rules can be edited without touching code.">
+<meta property="og:url" content="https://aceasif.github.io/data-analyst-portfolio/projects/dividend-screener.html">
+<meta property="og:image" content="https://aceasif.github.io/data-analyst-portfolio/assets/images/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<main class="band case" id="main">
+  <p><a href="../#dividend-screener">← Back to all projects</a></p>
+  <span class="status running">Runs weekly</span>
+  <h1>Dividend portfolio screener</h1>
+  <p class="lead">Turned a manual review of about 55 share holdings into a weekly rule-based report that flags which holdings no longer fit. The rules can be edited without touching code.</p>
+  <ul class="tags"><li>Python</li><li>SQL</li><li>GitHub Actions</li><li>YAML</li><li>Power BI</li></ul>
+  <h2>Problem</h2><p>Reviewing dozens of holdings by hand is slow and inconsistent. I wanted the same rules applied the same way every week.</p>
+  <h2>Data</h2><p>Market and dividend data from yfinance, saved as weekly snapshots in SQLite so changes can be tracked over time.</p>
+  <h2>Method</h2><p>Rules live in a YAML file (for example, dividend yield above 2.5%, payout ratio guardrails). Python screens each holding, GitHub Actions runs it weekly, and a Power BI dashboard on top of the snapshots is planned.</p>
+  <h2>Findings</h2><p>Turned a manual review into a repeatable, rule-based report, and made the rules transparent and easy to change.</p>
+  <div class="links"></div>
+</main>
+<footer class="foot"><p>By Md Asif Iqbal. <a href="../">See the whole portfolio</a></p></footer>
+</body>
+</html>
