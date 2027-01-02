@@ -39,5 +39,13 @@
   const skill = ([s, w]) => `<tr><td data-l="Skill">${esc(s)}</td><td data-l="Evidence">${esc(w)}</td></tr>`;
   const edu = x => `<li><strong>${esc(x.title)}</strong>, ${esc(x.org)} (${esc(x.when)})</li>`;
 
-  root.RENDER = { esc, fmt, kpis, card, job, skill, edu };
+  // Every tool named in the projects, most used first (ties in A-Z order)
+  const tools = P => {
+    const n = {};
+    P.forEach(p => p.tools.forEach(t => { n[t] = (n[t] || 0) + 1; }));
+    return Object.keys(n).sort((a, b) => n[b] - n[a] || a.localeCompare(b))
+      .map(t => `<li>${esc(t)} <small>${n[t]} ${n[t] === 1 ? "project" : "projects"}</small></li>`).join("");
+  };
+
+  root.RENDER = { esc, fmt, kpis, card, job, skill, edu, tools };
 })(typeof window !== "undefined" ? window : globalThis);

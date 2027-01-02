@@ -2,7 +2,7 @@
 {
   const S = window.SITE, P = window.PROJECTS, J = window.JOBS, E = window.EDUCATION;
   // Templates live in js/render.js so scripts/build-static.mjs can write the same HTML into index.html
-  const { esc, fmt, kpis, card, job, skill, edu } = window.RENDER;
+  const { esc, fmt, kpis, card, job, skill, edu, tools } = window.RENDER;
   const $ = id => document.getElementById(id);
 
   // ---- Profile photo: show initials if the photo file is missing ----
@@ -79,6 +79,7 @@
   // ---- Skills with evidence ----
   $("skillRows").innerHTML = window.SKILLS.map(skill).join("");
   $("edu").innerHTML = E.map(edu).join("");
+  $("tools").innerHTML = tools(P);
 
   // ---- Contact ----
   $("email").textContent = S.email; $("email").href = "mailto:" + S.email;

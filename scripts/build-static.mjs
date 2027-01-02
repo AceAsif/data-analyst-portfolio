@@ -16,7 +16,8 @@ const parts = {
   cards: P.map(R.card).join(""),
   jobs: J.map(R.job).join(""),
   skills: SKILLS.map(R.skill).join(""),
-  edu: E.map(R.edu).join("")
+  edu: E.map(R.edu).join(""),
+  tools: R.tools(P)
 };
 
 const before = read("index.html");
